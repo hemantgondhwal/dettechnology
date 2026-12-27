@@ -31,11 +31,11 @@ const FOOTER_SERVICES = [
   { label: "Google Ads", href: "/#services" },
   { label: "SEO Services", href: "/#services" },
   { label: "Google Business Profile", href: "/#services" },
+  { label: "Social Media Marketing", href: "/#services" },
   { label: "Website Development", href: "/#services" },
   { label: "Landing Page Design", href: "/#services" },
   { label: "Video Editing", href: "/#services" },
   { label: "Graphic Design", href: "/#services" },
-  { label: "Social Media Marketing", href: "/#services" },
 ];
 
 const SOCIAL_ITEMS = [

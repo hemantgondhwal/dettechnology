@@ -97,6 +97,21 @@ export const SERVICES: ServiceItem[] = [
     accentNote: "Local SEO",
   },
   {
+    id: "social-media-marketing",
+    title: "Social Media Marketing",
+    shortTitle: "Social Media Marketing",
+    formOption: "Social Media Marketing",
+    description:
+      "Build brand awareness, engage your target audience, and grow your online community across Instagram, Facebook, LinkedIn, and YouTube with consistent content strategies.",
+    deliverables: [
+      "Monthly content & posting calendars",
+      "Reels, captions & audience engagement",
+      "Page growth & insights reporting",
+    ],
+    icon: "share-2",
+    accentNote: "Social Growth",
+  },
+  {
     id: "website-creation",
     title: "Website Creation",
     shortTitle: "Website Development",
@@ -156,21 +171,6 @@ export const SERVICES: ServiceItem[] = [
     icon: "palette",
     accentNote: "Visual Identity",
   },
-  {
-    id: "social-media-marketing",
-    title: "Social Media Marketing",
-    shortTitle: "Social Media Marketing",
-    formOption: "Social Media Marketing",
-    description:
-      "Build brand awareness, engage your target audience, and grow your online community across Instagram, Facebook, LinkedIn, and YouTube with consistent content strategies.",
-    deliverables: [
-      "Monthly content & posting calendars",
-      "Reels, captions & audience engagement",
-      "Page growth & insights reporting",
-    ],
-    icon: "share-2",
-    accentNote: "Social Growth",
-  },
 ];
 
 export const FORM_SERVICE_OPTIONS = [
@@ -178,11 +178,11 @@ export const FORM_SERVICE_OPTIONS = [
   "Google Ads",
   "SEO",
   "Google Business Profile Optimization",
+  "Social Media Marketing",
   "Website Creation",
   "Landing Page Creation",
   "Video Editing",
   "Image & Graphic Creation",
-  "Social Media Marketing",
   "Complete Digital Marketing",
   "Other",
 ] as const;
