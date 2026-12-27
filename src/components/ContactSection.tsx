@@ -59,7 +59,7 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
 
             {/* RIGHT COLUMN: Direct Contact Info */}
             <div className="min-w-0 space-y-5 lg:col-span-6">
-              <div className="rounded-2xl border border-white/10 bg-[#0F2547]/80 p-5 backdrop-blur-sm sm:p-7">
+              <div className="rounded-2xl border border-white/15 bg-[#0F2547]/90 p-5 shadow-[0_18px_44px_-16px_rgba(0,0,0,0.45)] backdrop-blur-sm sm:p-7">
                 <h3 className="font-heading text-xl font-bold text-white">
                   Direct Contact Details
                 </h3>

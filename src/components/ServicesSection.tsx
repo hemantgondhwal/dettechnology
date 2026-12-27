@@ -35,7 +35,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
   return (
     <section
       id="services"
-      className="bg-[#F8FAFC] py-16 sm:py-20 lg:py-24"
+      className="border-b border-[#CBD5E1]/80 bg-[#F8FAFC] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
@@ -57,19 +57,19 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
           {SERVICES.map((service) => (
             <article
               key={service.id}
-              className="group relative flex flex-col rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-[#2563EB]/35 hover:shadow-card-hover"
+              className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#CBD5E1]/90 bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-[#2563EB]/50 hover:shadow-card-hover"
             >
-              {/* Subtle top blue hover bar */}
+              {/* Subtle top blue accent line (always crisp, brightens on hover) */}
               <span
                 aria-hidden="true"
-                className="absolute inset-x-5 top-0 h-[3px] origin-left scale-x-0 rounded-b-full bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] transition-transform duration-300 group-hover:scale-x-100"
+                className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#2563EB]/25 via-[#2563EB]/45 to-[#1D4ED8]/25 transition-all duration-300 group-hover:from-[#2563EB] group-hover:via-[#2563EB] group-hover:to-[#1D4ED8]"
               />
 
               <div className="flex items-start justify-between gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB] transition-colors duration-300 group-hover:bg-[#2563EB] group-hover:text-white">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#2563EB]/15 bg-[#EFF6FF] text-[#2563EB] shadow-[0_2px_6px_-2px_rgba(37,99,235,0.2)] transition-all duration-300 group-hover:border-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white">
                   <ServiceIcon name={service.icon} className="h-5 w-5" />
                 </div>
-                <span className="rounded-full bg-[#F8FAFC] border border-[#E2E8F0] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                <span className="rounded-full border border-[#CBD5E1]/80 bg-[#F8FAFC] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-600">
                   {service.accentNote}
                 </span>
               </div>
@@ -82,7 +82,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                 {service.description}
               </p>
 
-              <ul className="mt-4 space-y-1.5 border-t border-[#E2E8F0]/80 pt-4">
+              <ul className="mt-4 space-y-1.5 border-t border-[#CBD5E1]/65 pt-4">
                 {service.deliverables.map((point) => (
                   <li
                     key={point}
@@ -115,7 +115,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
         </div>
 
         {/* Bottom Advisory Banner */}
-        <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-card sm:p-8 lg:flex-row lg:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl border border-[#CBD5E1]/90 bg-white p-6 shadow-card sm:p-8 lg:flex-row lg:items-center">
           <div className="flex items-start gap-4">
             <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB] sm:flex">
               <Sparkles className="h-5 w-5" aria-hidden="true" />

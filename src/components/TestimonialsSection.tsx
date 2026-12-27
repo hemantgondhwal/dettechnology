@@ -6,7 +6,7 @@ export function TestimonialsSection() {
   return (
     <section
       id="testimonials"
-      className="border-t border-[#E2E8F0] bg-white py-16 sm:py-20 lg:py-24"
+      className="border-t border-[#CBD5E1]/80 bg-white py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Heading */}
@@ -23,7 +23,7 @@ export function TestimonialsSection() {
         </div>
 
         {/* Editable Placeholder Disclosure */}
-        <div className="mx-auto mt-6 flex max-w-3xl items-start gap-2.5 rounded-xl border border-dashed border-[#2563EB]/35 bg-[#EFF6FF]/60 px-4 py-3 text-xs leading-relaxed text-[#0A192F]">
+        <div className="mx-auto mt-6 flex max-w-3xl items-start gap-2.5 rounded-xl border border-dashed border-[#2563EB]/40 bg-[#EFF6FF]/70 px-4 py-3 text-xs leading-relaxed text-[#0A192F] shadow-[0_2px_8px_-4px_rgba(37,99,235,0.16)]">
           <Info
             className="mt-0.5 h-4 w-4 shrink-0 text-[#2563EB]"
             aria-hidden="true"
@@ -44,7 +44,7 @@ export function TestimonialsSection() {
           {TESTIMONIALS.map((item) => (
             <figure
               key={item.id}
-              className="flex flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 transition-all duration-300 hover:border-[#2563EB]/30 hover:bg-white hover:shadow-card"
+              className="flex flex-col justify-between rounded-2xl border border-[#CBD5E1]/90 bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-[#2563EB]/45 hover:shadow-card-hover"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
@@ -77,7 +77,7 @@ export function TestimonialsSection() {
                 </blockquote>
               </div>
 
-              <figcaption className="mt-6 flex items-center gap-3 border-t border-[#E2E8F0] pt-4">
+              <figcaption className="mt-6 flex items-center gap-3 border-t border-[#CBD5E1]/65 pt-4">
                 <span
                   aria-hidden="true"
                   className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EFF6FF] font-heading text-xs font-extrabold text-[#2563EB]"

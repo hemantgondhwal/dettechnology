@@ -6,7 +6,7 @@ export function TrustStrip() {
   return (
     <section
       aria-label="Core digital marketing capabilities"
-      className="border-y border-[#E2E8F0] bg-white"
+      className="border-y border-[#CBD5E1]/90 bg-white shadow-[0_2px_10px_-6px_rgba(10,25,47,0.08)]"
     >
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center gap-4 lg:flex-row lg:justify-between">
@@ -17,7 +17,7 @@ export function TrustStrip() {
             {TRUST_STRIP_ITEMS.map((item) => (
               <li
                 key={item.label}
-                className="inline-flex items-center gap-2 rounded-xl border border-[#E2E8F0]/80 bg-[#F8FAFC] px-3 py-2 text-xs font-semibold text-[#0A192F] transition-colors hover:border-[#2563EB]/30 hover:bg-[#EFF6FF] sm:text-[13px] lg:border-0 lg:bg-transparent lg:px-1.5 lg:py-1"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#CBD5E1]/85 bg-[#F8FAFC] px-3 py-2 text-xs font-semibold text-[#0A192F] shadow-[0_1px_2px_rgba(10,25,47,0.05)] transition-all hover:border-[#2563EB]/40 hover:bg-[#EFF6FF] sm:text-[13px] lg:border-[#E2E8F0]/80 lg:bg-white lg:px-2.5 lg:py-1.5"
               >
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#EFF6FF] text-[#2563EB]">
                   <ServiceIcon name={item.icon} className="h-3.5 w-3.5" />

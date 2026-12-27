@@ -32,13 +32,13 @@ export function WhyChooseSection() {
   return (
     <section
       id="why-choose-us"
-      className="bg-white py-16 sm:py-20 lg:py-24"
+      className="border-b border-[#CBD5E1]/80 bg-white py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-10">
           {/* Left Column: Dark Navy Feature Card */}
           <div className="min-w-0 lg:col-span-5">
-            <div className="navy-grid-pattern relative flex h-full flex-col justify-between overflow-hidden rounded-2xl bg-[#0A192F] p-7 text-white shadow-[0_24px_56px_-20px_rgba(10,25,47,0.45)] sm:p-9">
+            <div className="navy-grid-pattern relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#1E3A5F] bg-[#0A192F] p-7 text-white shadow-[0_24px_56px_-18px_rgba(10,25,47,0.5)] ring-1 ring-[#2563EB]/20 sm:p-9">
               {/* Subtle Royal Blue Glow Accent */}
               <div
                 aria-hidden="true"
@@ -114,10 +114,10 @@ export function WhyChooseSection() {
             {WHY_CHOOSE_ITEMS.map((item) => (
               <div
                 key={item.number}
-                className="group flex flex-col rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-card transition-all duration-300 hover:border-[#2563EB]/35 hover:shadow-card-hover"
+                className="group flex flex-col rounded-2xl border border-[#CBD5E1]/90 bg-[#F8FAFC]/50 p-6 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-[#2563EB]/45 hover:bg-white hover:shadow-card-hover"
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB] transition-colors group-hover:bg-[#2563EB] group-hover:text-white">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#2563EB]/15 bg-[#EFF6FF] text-[#2563EB] shadow-[0_2px_6px_-2px_rgba(37,99,235,0.2)] transition-all group-hover:border-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white">
                     <ValueIcon icon={item.icon} />
                   </div>
                   <span className="font-heading text-xs font-extrabold tracking-widest text-slate-300 transition-colors group-hover:text-[#2563EB]/60">

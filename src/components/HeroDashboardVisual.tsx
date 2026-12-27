@@ -24,7 +24,7 @@ export function HeroDashboardVisual() {
       />
 
       {/* Main Analytics Framework Mockup */}
-      <div className="relative min-w-0 overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white p-3.5 sm:p-5 shadow-[0_24px_60px_-20px_rgba(10,25,47,0.16)]">
+      <div className="shadow-panel relative min-w-0 overflow-hidden rounded-2xl border border-[#CBD5E1]/90 bg-white p-3.5 sm:p-5">
         {/* Mockup Header */}
         <div className="flex items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3.5">
           <div className="flex min-w-0 items-center gap-2.5">
@@ -47,7 +47,7 @@ export function HeroDashboardVisual() {
         </div>
 
         {/* Upward Growth Curve Chart */}
-        <div className="mt-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 sm:p-4">
+        <div className="mt-4 rounded-xl border border-[#CBD5E1]/80 bg-[#F8FAFC] p-3.5 shadow-[inset_0_1px_2px_rgba(10,25,47,0.03)] sm:p-4">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <p className="text-[11px] font-medium text-slate-500">
@@ -159,7 +159,7 @@ export function HeroDashboardVisual() {
         {/* Channel Mix & SEO Ranking Snapshot */}
         <div className="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {/* Active Channels */}
-          <div className="rounded-xl border border-[#E2E8F0] bg-white p-3">
+          <div className="rounded-xl border border-[#CBD5E1]/80 bg-white p-3 shadow-[0_1px_3px_rgba(10,25,47,0.05)]">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-semibold text-[#0A192F]">
                 Marketing Channels
@@ -189,7 +189,7 @@ export function HeroDashboardVisual() {
           </div>
 
           {/* SEO Ranking Visual */}
-          <div className="rounded-xl border border-[#E2E8F0] bg-white p-3">
+          <div className="rounded-xl border border-[#CBD5E1]/80 bg-white p-3 shadow-[0_1px_3px_rgba(10,25,47,0.05)]">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-semibold text-[#0A192F]">
                 Search Visibility Focus
@@ -243,7 +243,7 @@ export function HeroDashboardVisual() {
       </div>
 
       {/* Floating Card 1: Top-Right Conversion Architecture */}
-      <div className="animate-float-slow absolute -right-2 -top-3 hidden rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2.5 shadow-[0_14px_30px_-10px_rgba(10,25,47,0.16)] sm:flex sm:items-center sm:gap-2.5">
+      <div className="animate-float-slow shadow-card absolute -right-2 -top-3 hidden rounded-xl border border-[#CBD5E1]/90 bg-white px-3.5 py-2.5 sm:flex sm:items-center sm:gap-2.5">
         <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#2563EB]">
           <Activity className="h-4 w-4" aria-hidden="true" />
         </span>
@@ -258,7 +258,7 @@ export function HeroDashboardVisual() {
       </div>
 
       {/* Floating Card 2: Bottom-Left Reporting */}
-      <div className="animate-float-delayed absolute -left-3 -bottom-2 hidden rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2.5 shadow-[0_14px_30px_-10px_rgba(10,25,47,0.16)] sm:flex sm:items-center sm:gap-2.5">
+      <div className="animate-float-delayed shadow-card absolute -left-3 -bottom-2 hidden rounded-xl border border-[#CBD5E1]/90 bg-white px-3.5 py-2.5 sm:flex sm:items-center sm:gap-2.5">
         <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0A192F] text-white">
           <TrendingUp className="h-4 w-4 text-blue-300" aria-hidden="true" />
         </span>

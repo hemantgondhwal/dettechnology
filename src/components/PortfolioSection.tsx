@@ -76,7 +76,7 @@ export function PortfolioSection() {
   return (
     <section
       id="portfolio"
-      className="bg-[#F8FAFC] py-16 sm:py-20 lg:py-24"
+      className="border-b border-[#CBD5E1]/80 bg-[#F8FAFC] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Heading */}
@@ -116,7 +116,7 @@ export function PortfolioSection() {
         </div>
 
         {/* Transparency Note */}
-        <div className="mt-7 rounded-xl border border-[#2563EB]/20 bg-[#EFF6FF] px-4 py-3 text-xs leading-relaxed text-[#0A192F] sm:text-[13px]">
+        <div className="mt-7 rounded-xl border border-[#2563EB]/25 bg-[#EFF6FF] px-4 py-3 text-xs leading-relaxed text-[#0A192F] shadow-[0_2px_8px_-4px_rgba(37,99,235,0.18)] sm:text-[13px]">
           <strong className="font-semibold text-[#2563EB]">
             Transparency note:
           </strong>{" "}
@@ -132,7 +132,7 @@ export function PortfolioSection() {
           {CASE_STUDIES.map((study) => (
             <article
               key={study.id}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-[#2563EB]/35 hover:shadow-card-hover"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-[#CBD5E1]/90 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-[#2563EB]/45 hover:shadow-card-hover"
             >
               <CaseStudyVisual item={study} />
 
@@ -152,7 +152,7 @@ export function PortfolioSection() {
                   {study.services.map((service) => (
                     <span
                       key={service}
-                      className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-xs font-semibold text-[#0A192F]"
+                      className="rounded-lg border border-[#CBD5E1]/80 bg-[#F8FAFC] px-2.5 py-1 text-xs font-semibold text-[#0A192F]"
                     >
                       {service}
                     </span>
@@ -160,7 +160,7 @@ export function PortfolioSection() {
                 </div>
 
                 {/* Strategy Blueprint Bullets */}
-                <ul className="mt-5 flex-1 space-y-2.5 border-t border-[#E2E8F0] pt-4">
+                <ul className="mt-5 flex-1 space-y-2.5 border-t border-[#CBD5E1]/65 pt-4">
                   {study.focusAreas.map((point) => (
                     <li
                       key={point}
@@ -176,7 +176,7 @@ export function PortfolioSection() {
                 </ul>
 
                 {/* Reserved Verified Metrics Slot */}
-                <div className="mt-5 rounded-xl border border-dashed border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5 text-[11px] font-medium text-slate-500">
+                <div className="mt-5 rounded-xl border border-dashed border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2.5 text-[11px] font-medium text-slate-600">
                   {study.metricPlaceholderLabel}
                 </div>
               </div>

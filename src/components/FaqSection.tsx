@@ -14,7 +14,7 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="bg-[#F8FAFC] py-16 sm:py-20 lg:py-24"
+      className="border-y border-[#CBD5E1]/80 bg-[#F8FAFC] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
@@ -42,8 +42,8 @@ export function FaqSection() {
                 key={item.question}
                 className={`overflow-hidden rounded-2xl border bg-white transition-all duration-200 ${
                   isOpen
-                    ? "border-[#2563EB]/35 shadow-card"
-                    : "border-[#E2E8F0] hover:border-[#2563EB]/25"
+                    ? "border-[#2563EB]/50 shadow-card-hover ring-1 ring-[#2563EB]/10"
+                    : "border-[#CBD5E1]/90 shadow-card hover:border-[#2563EB]/35"
                 }`}
               >
                 <h3>
@@ -75,7 +75,7 @@ export function FaqSection() {
                   role="region"
                   aria-labelledby={buttonId}
                   hidden={!isOpen}
-                  className="border-t border-[#E2E8F0]/70 px-5 pb-5 pt-3.5 text-sm leading-relaxed text-[#475569] sm:px-6 sm:text-[15px]"
+                  className="border-t border-[#CBD5E1]/65 px-5 pb-5 pt-3.5 text-sm leading-relaxed text-[#475569] sm:px-6 sm:text-[15px]"
                 >
                   {item.answer}
                 </div>

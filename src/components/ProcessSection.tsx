@@ -43,12 +43,12 @@ export function ProcessSection() {
                 className="relative flex flex-row items-start gap-5 lg:flex-col lg:items-center lg:text-center"
               >
                 {/* Numbered Blue Circle */}
-                <div className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-4 border-white bg-[#2563EB] font-heading text-base font-extrabold text-white shadow-[0_8px_22px_-6px_rgba(37,99,235,0.55)]">
+                <div className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-4 border-white bg-[#2563EB] font-heading text-base font-extrabold text-white shadow-[0_8px_22px_-4px_rgba(37,99,235,0.55)] ring-4 ring-[#EFF6FF]">
                   {item.number}
                 </div>
 
                 {/* Card Body */}
-                <div className="flex-1 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC]/80 p-5 transition-colors hover:border-[#2563EB]/30 hover:bg-white hover:shadow-card lg:mt-2 lg:w-full">
+                <div className="flex-1 rounded-2xl border border-[#CBD5E1]/90 bg-white p-5 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-[#2563EB]/45 hover:shadow-card-hover lg:mt-3 lg:w-full">
                   <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#2563EB]">
                     {item.step}
                   </p>
