@@ -152,7 +152,7 @@ export async function POST(req: NextRequest) {
   const fingerprint = crypto
     .createHash("sha256")
     .update(
-      `${data.email}|${normalizedPhone}|${data.service}|${sanitizeText(data.message).toLowerCase()}`,
+      `${data.email}|${normalizedPhone}|${data.service}|${sanitizeText(data.businessName).toLowerCase()}`,
     )
     .digest("hex");
 
@@ -184,8 +184,6 @@ export async function POST(req: NextRequest) {
     email: sanitizeText(data.email),
     businessName: sanitizeText(data.businessName),
     service: data.service,
-    budget: data.budget || "Not Specified",
-    message: sanitizeText(data.message),
     consentGiven: data.consent,
     ipHash:
       clientIp !== "unknown"

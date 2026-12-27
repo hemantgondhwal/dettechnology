@@ -51,8 +51,7 @@ export default function PrivacyPolicyPage() {
                 When you submit the consultation form on the DET Technology
                 website, we collect the information you voluntarily provide:
                 your full name, phone/WhatsApp number, email address, business
-                name, requested service, optional monthly marketing budget, and
-                your message regarding business requirements.
+                name, and requested service.
               </p>
             </section>
 

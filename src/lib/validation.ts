@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { BUDGET_OPTIONS, FORM_SERVICE_OPTIONS } from "./content";
+import { FORM_SERVICE_OPTIONS } from "./content";
 
 export const INDIAN_PHONE_REGEX = /^(?:\+91[\s-]?|91[\s-]?|0)?[6-9]\d{4}[\s-]?\d{5}$/;
 
@@ -45,15 +45,6 @@ export const leadSchema = z.object({
   service: z.enum(FORM_SERVICE_OPTIONS, {
     errorMap: () => ({ message: "Please select the service you are looking for." }),
   }),
-  budget: z
-    .union([z.enum(BUDGET_OPTIONS), z.literal("")])
-    .optional()
-    .default(""),
-  message: z
-    .string()
-    .trim()
-    .min(10, "Please share a few details about your goals (at least 10 characters).")
-    .max(2000, "Message must be 2,000 characters or fewer."),
   consent: z.literal(true, {
     errorMap: () => ({
       message: "Please confirm consent so our team can contact you about your enquiry.",

@@ -9,7 +9,7 @@ import {
   Send,
   ShieldCheck,
 } from "lucide-react";
-import { BUDGET_OPTIONS, FORM_SERVICE_OPTIONS } from "@/lib/content";
+import { FORM_SERVICE_OPTIONS } from "@/lib/content";
 import { leadSchema } from "@/lib/validation";
 import { trackConversionEvent } from "@/lib/analytics";
 
@@ -26,8 +26,6 @@ interface FormState {
   email: string;
   businessName: string;
   service: string;
-  budget: string;
-  message: string;
   consent: boolean;
   companyWebsite: string; // honeypot
 }
@@ -38,8 +36,6 @@ const INITIAL_STATE: FormState = {
   email: "",
   businessName: "",
   service: "",
-  budget: "",
-  message: "",
   consent: false,
   companyWebsite: "",
 };
@@ -185,7 +181,6 @@ export function LeadForm({
         event: "generate_lead",
         label: trackingLabel,
         service: form.service,
-        budget: form.budget || "Not Specified",
         dedupeKey: `lead_${data.id || payload.submissionId}`,
         dedupeWindowMs: 60000,
       });
@@ -414,98 +409,38 @@ export function LeadForm({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-        <div>
-          <label
-            htmlFor={fieldId("service")}
-            className="block text-xs font-semibold uppercase tracking-wide text-[#0A192F]"
-          >
-            Service Required <span className="text-red-500">*</span>
-          </label>
-          <select
-            id={fieldId("service")}
-            name="service"
-            required
-            value={form.service}
-            onChange={(e) => updateField("service", e.target.value)}
-            aria-invalid={Boolean(fieldErrors.service)}
-            aria-describedby={
-              fieldErrors.service ? fieldId("service-error") : undefined
-            }
-            className={inputBaseClass(Boolean(fieldErrors.service))}
-          >
-            <option value="">Select a service</option>
-            {FORM_SERVICE_OPTIONS.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-          {fieldErrors.service ? (
-            <p
-              id={fieldId("service-error")}
-              className="mt-1 text-xs font-medium text-red-600"
-            >
-              {fieldErrors.service}
-            </p>
-          ) : null}
-        </div>
-
-        <div>
-          <label
-            htmlFor={fieldId("budget")}
-            className="block text-xs font-semibold uppercase tracking-wide text-[#0A192F]"
-          >
-            Monthly Marketing Budget{" "}
-            <span className="font-normal normal-case text-slate-400">
-              (Optional)
-            </span>
-          </label>
-          <select
-            id={fieldId("budget")}
-            name="budget"
-            value={form.budget}
-            onChange={(e) => updateField("budget", e.target.value)}
-            className={inputBaseClass(false)}
-          >
-            <option value="">Select budget range</option>
-            {BUDGET_OPTIONS.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-
       <div>
         <label
-          htmlFor={fieldId("message")}
+          htmlFor={fieldId("service")}
           className="block text-xs font-semibold uppercase tracking-wide text-[#0A192F]"
         >
-          Message / Business Requirements{" "}
-          <span className="text-red-500">*</span>
+          Service Required <span className="text-red-500">*</span>
         </label>
-        <textarea
-          id={fieldId("message")}
-          name="message"
-          rows={3}
+        <select
+          id={fieldId("service")}
+          name="service"
           required
-          placeholder="Tell us about your business, target audience, website (if any), and growth goals..."
-          value={form.message}
-          onChange={(e) => updateField("message", e.target.value)}
-          aria-invalid={Boolean(fieldErrors.message)}
+          value={form.service}
+          onChange={(e) => updateField("service", e.target.value)}
+          aria-invalid={Boolean(fieldErrors.service)}
           aria-describedby={
-            fieldErrors.message ? fieldId("message-error") : undefined
+            fieldErrors.service ? fieldId("service-error") : undefined
           }
-          className={inputBaseClass(Boolean(fieldErrors.message))}
-        />
-        {fieldErrors.message ? (
+          className={inputBaseClass(Boolean(fieldErrors.service))}
+        >
+          <option value="">Select a service</option>
+          {FORM_SERVICE_OPTIONS.map((option) => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
+        {fieldErrors.service ? (
           <p
-            id={fieldId("message-error")}
+            id={fieldId("service-error")}
             className="mt-1 text-xs font-medium text-red-600"
           >
-            {fieldErrors.message}
+            {fieldErrors.service}
           </p>
         ) : null}
       </div>
