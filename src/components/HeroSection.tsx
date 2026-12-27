@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle2, Phone } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 import { trackConversionEvent } from "@/lib/analytics";
 import { HeroDashboardVisual } from "./HeroDashboardVisual";
+import { useLeadModal } from "./LeadModalProvider";
 
 const TRUST_INDICATORS = [
   "Performance-Driven Strategies",
@@ -13,6 +14,8 @@ const TRUST_INDICATORS = [
 ];
 
 export function HeroSection() {
+  const { openLeadModal } = useLeadModal();
+
   return (
     <section
       id="home"
@@ -50,20 +53,26 @@ export function HeroSection() {
 
           {/* Primary & Secondary CTAs */}
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a
-              href="#contact"
-              onClick={() =>
+            <button
+              type="button"
+              onClick={() => {
                 trackConversionEvent({
                   event: "cta_click",
                   label: "hero_get_strategy_call",
                   dedupeKey: "hero_get_strategy_call",
-                })
-              }
-              className="shadow-glow-blue inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3.5 text-[15px] font-semibold text-white transition-all hover:bg-[#1D4ED8] hover:-translate-y-0.5 active:translate-y-0"
+                });
+                openLeadModal({
+                  heading: "Book a Free Strategy Call",
+                  subheading:
+                    "Tell us about your business goals and we'll map out a tailored paid + organic growth plan.",
+                  source: "hero_get_strategy_call",
+                });
+              }}
+              className="shadow-glow-blue inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3.5 text-[15px] font-semibold text-white transition-all hover:bg-[#1D4ED8] hover:-translate-y-0.5 active:translate-y-0"
             >
               <span>Get a Free Strategy Call</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+            </button>
 
             <a
               href={siteConfig.contact.phoneHref}

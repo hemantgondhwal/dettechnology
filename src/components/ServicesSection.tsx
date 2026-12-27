@@ -5,13 +5,16 @@ import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
 import { SERVICES } from "@/lib/content";
 import { ServiceIcon } from "./ServiceIcon";
 import { trackConversionEvent } from "@/lib/analytics";
+import { useLeadModal } from "./LeadModalProvider";
 
 interface ServicesSectionProps {
   onSelectService?: (serviceOption: string) => void;
 }
 
 export function ServicesSection({ onSelectService }: ServicesSectionProps) {
-  const handleServiceClick = (formOption: string) => {
+  const { openLeadModal } = useLeadModal();
+
+  const handleServiceClick = (formOption: string, heading: string) => {
     trackConversionEvent({
       event: "cta_click",
       label: `service_learn_more_${formOption}`,
@@ -20,6 +23,13 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
     if (onSelectService) {
       onSelectService(formOption);
     }
+    openLeadModal({
+      service: formOption,
+      heading,
+      subheading:
+        "Tell us a bit about your business and we'll share how this service can support your growth goals.",
+      source: `service_modal_${formOption}`,
+    });
   };
 
   return (
@@ -84,17 +94,22 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                 ))}
               </ul>
 
-              <a
-                href="#contact"
-                onClick={() => handleServiceClick(service.formOption)}
-                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] transition-colors hover:text-[#1D4ED8]"
+              <button
+                type="button"
+                onClick={() =>
+                  handleServiceClick(
+                    service.formOption,
+                    `Enquire About ${service.shortTitle}`,
+                  )
+                }
+                className="mt-5 inline-flex w-fit cursor-pointer items-center gap-1.5 text-sm font-semibold text-[#2563EB] transition-colors hover:text-[#1D4ED8]"
               >
                 <span>Learn More</span>
                 <ArrowUpRight
                   className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"
                 />
-              </a>
+              </button>
             </article>
           ))}
         </div>
@@ -116,14 +131,19 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
             </div>
           </div>
 
-          <a
-            href="#contact"
-            onClick={() => handleServiceClick("Complete Digital Marketing")}
-            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#0A192F] px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-[#2563EB]"
+          <button
+            type="button"
+            onClick={() =>
+              handleServiceClick(
+                "Complete Digital Marketing",
+                "Get a Free Consultation",
+              )
+            }
+            className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-xl bg-[#0A192F] px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-[#2563EB]"
           >
             <span>Get a Free Consultation</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
+          </button>
         </div>
       </div>
     </section>

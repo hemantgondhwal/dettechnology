@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { CASE_STUDIES, type CaseStudyItem } from "@/lib/content";
 import { trackConversionEvent } from "@/lib/analytics";
+import { useLeadModal } from "./LeadModalProvider";
 
 function CaseStudyVisual({ item }: { item: CaseStudyItem }) {
   const Icon =
@@ -70,6 +71,8 @@ function CaseStudyVisual({ item }: { item: CaseStudyItem }) {
 }
 
 export function PortfolioSection() {
+  const { openLeadModal } = useLeadModal();
+
   return (
     <section
       id="portfolio"
@@ -90,20 +93,26 @@ export function PortfolioSection() {
               and optimization can support business growth.
             </p>
           </div>
-          <a
-            href="#contact"
-            onClick={() =>
+          <button
+            type="button"
+            onClick={() => {
               trackConversionEvent({
                 event: "cta_click",
                 label: "portfolio_discuss_project",
                 dedupeKey: "portfolio_discuss_project",
-              })
-            }
-            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#2563EB] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#1D4ED8] hover:-translate-y-0.5"
+              });
+              openLeadModal({
+                heading: "Discuss Your Project",
+                subheading:
+                  "Share what you'd like to build or promote. Our team will reach out with a tailored approach.",
+                source: "portfolio_discuss_project",
+              });
+            }}
+            className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-xl bg-[#2563EB] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#1D4ED8] hover:-translate-y-0.5"
           >
             <span>Discuss Your Project</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
+          </button>
         </div>
 
         {/* Transparency Note */}

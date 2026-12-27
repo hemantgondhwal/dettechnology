@@ -7,8 +7,10 @@ import { NAV_ITEMS } from "@/lib/content";
 import { siteConfig } from "@/lib/site-config";
 import { trackConversionEvent } from "@/lib/analytics";
 import { Logo } from "./Logo";
+import { useLeadModal } from "./LeadModalProvider";
 
 export function Header() {
+  const { openLeadModal } = useLeadModal();
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState("home");
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -125,20 +127,26 @@ export function Header() {
             <span className="hidden xl:inline">Call Now</span>
           </a>
 
-          <a
-            href="#contact"
-            onClick={() =>
+          <button
+            type="button"
+            onClick={() => {
               trackConversionEvent({
                 event: "cta_click",
                 label: "header_get_free_audit",
                 dedupeKey: "header_get_free_audit",
-              })
-            }
-            className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_-8px_rgba(37,99,235,0.6)] transition-all hover:bg-[#1D4ED8] hover:-translate-y-0.5 active:translate-y-0"
+              });
+              openLeadModal({
+                heading: "Get Your Free Digital Audit",
+                subheading:
+                  "Share your business details and website (if any). We'll review your growth opportunities and connect shortly.",
+                source: "header_get_free_audit",
+              });
+            }}
+            className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_-8px_rgba(37,99,235,0.6)] transition-all hover:bg-[#1D4ED8] hover:-translate-y-0.5 active:translate-y-0"
           >
             <span>Get Free Audit</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
+          </button>
         </div>
 
         {/* Mobile & Tablet Hamburger */}
@@ -151,20 +159,26 @@ export function Header() {
           >
             <Phone className="h-4 w-4" aria-hidden="true" />
           </a>
-          <a
-            href="#contact"
-            onClick={() =>
+          <button
+            type="button"
+            onClick={() => {
               trackConversionEvent({
                 event: "cta_click",
                 label: "header_tablet_get_free_audit",
                 dedupeKey: "header_tablet_get_free_audit",
-              })
-            }
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] px-3.5 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#1D4ED8]"
+              });
+              openLeadModal({
+                heading: "Get Your Free Digital Audit",
+                subheading:
+                  "Share your business details and website (if any). We'll review your growth opportunities and connect shortly.",
+                source: "header_tablet_get_free_audit",
+              });
+            }}
+            className="hidden sm:inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#2563EB] px-3.5 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#1D4ED8]"
           >
             <span>Get Free Audit</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
+          </button>
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
@@ -236,8 +250,8 @@ export function Header() {
         </nav>
 
         <div className="space-y-2.5 border-t border-[#E2E8F0] bg-[#F8FAFC] p-5">
-          <a
-            href="#contact"
+          <button
+            type="button"
             onClick={() => {
               setMobileOpen(false);
               trackConversionEvent({
@@ -245,12 +259,18 @@ export function Header() {
                 label: "mobile_drawer_get_free_audit",
                 dedupeKey: "mobile_drawer_get_free_audit",
               });
+              openLeadModal({
+                heading: "Get Your Free Digital Audit",
+                subheading:
+                  "Share your business details and website (if any). We'll review your growth opportunities and connect shortly.",
+                source: "mobile_drawer_get_free_audit",
+              });
             }}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#1D4ED8]"
+            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#1D4ED8]"
           >
             <span>Get Free Audit</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
+          </button>
           <a
             href={siteConfig.contact.phoneHref}
             onClick={() => {

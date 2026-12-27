@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { WHY_CHOOSE_ITEMS } from "@/lib/content";
 import { trackConversionEvent } from "@/lib/analytics";
+import { useLeadModal } from "./LeadModalProvider";
 
 function ValueIcon({ icon }: { icon: "target" | "bar-chart" | "layers" | "compass" }) {
   switch (icon) {
@@ -26,6 +27,8 @@ function ValueIcon({ icon }: { icon: "target" | "bar-chart" | "layers" | "compas
 }
 
 export function WhyChooseSection() {
+  const { openLeadModal } = useLeadModal();
+
   return (
     <section
       id="why-choose-us"
@@ -82,20 +85,26 @@ export function WhyChooseSection() {
               </div>
 
               <div className="relative mt-8">
-                <a
-                  href="#contact"
-                  onClick={() =>
+                <button
+                  type="button"
+                  onClick={() => {
                     trackConversionEvent({
                       event: "cta_click",
                       label: "why_choose_lets_grow_together",
                       dedupeKey: "why_choose_lets_grow_together",
-                    })
-                  }
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_10px_24px_-8px_rgba(37,99,235,0.65)] transition-all hover:bg-[#1D4ED8] hover:-translate-y-0.5"
+                    });
+                    openLeadModal({
+                      heading: "Let's Grow Together",
+                      subheading:
+                        "Tell us about your business and marketing goals. Our team will connect to plan the right strategy.",
+                      source: "why_choose_lets_grow_together",
+                    });
+                  }}
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_10px_24px_-8px_rgba(37,99,235,0.65)] transition-all hover:bg-[#1D4ED8] hover:-translate-y-0.5"
                 >
                   <span>Let&apos;s Grow Together</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
+                </button>
               </div>
             </div>
           </div>

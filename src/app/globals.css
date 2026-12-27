@@ -118,6 +118,17 @@
   }
 }
 
+@keyframes modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .animate-float-slow {
   animation: float-slow 6s ease-in-out infinite;
 }
@@ -130,13 +141,18 @@
   animation: pulse-soft 3.2s ease-in-out infinite;
 }
 
+.animate-modal-enter {
+  animation: modal-enter 0.22s ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .animate-float-slow,
   .animate-float-delayed,
-  .animate-pulse-soft {
+  .animate-pulse-soft,
+  .animate-modal-enter {
     animation: none;
   }
 }
