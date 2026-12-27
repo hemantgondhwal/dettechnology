@@ -33,10 +33,10 @@ export function HeroSection() {
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
         {/* Left Column: High-Conversion Copy */}
-        <div className="lg:col-span-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#2563EB]/20 bg-[#EFF6FF] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#2563EB] sm:text-xs">
-            <span className="h-2 w-2 rounded-full bg-[#2563EB]" aria-hidden="true" />
-            <span>Data-Driven Digital Growth Agency</span>
+        <div className="min-w-0 lg:col-span-6">
+          <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#2563EB]/20 bg-[#EFF6FF] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.06em] text-[#2563EB] sm:px-3.5 sm:text-xs sm:tracking-[0.12em]">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-[#2563EB]" aria-hidden="true" />
+            <span className="leading-tight">Data-Driven Digital Growth Agency</span>
           </div>
 
           <h1 className="mt-5 font-heading text-[32px] font-extrabold leading-[1.12] tracking-tight text-[#0A192F] sm:text-[42px] lg:text-[48px] xl:text-[52px]">
@@ -112,7 +112,7 @@ export function HeroSection() {
         </div>
 
         {/* Right Column: Analytics Growth Visual */}
-        <div className="lg:col-span-6">
+        <div className="min-w-0 lg:col-span-6">
           <HeroDashboardVisual />
         </div>
       </div>

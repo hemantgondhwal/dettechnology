@@ -12,9 +12,9 @@ interface ContactSectionProps {
 
 export function ContactSection({ selectedService }: ContactSectionProps) {
   return (
-    <section id="contact" className="bg-white py-16 sm:py-20 lg:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="navy-grid-pattern relative overflow-hidden rounded-3xl bg-[#0A192F] p-6 shadow-[0_32px_70px_-24px_rgba(10,25,47,0.45)] sm:p-10 lg:p-12">
+    <section id="contact" className="bg-white py-12 sm:py-20 lg:py-24">
+      <div className="mx-auto max-w-7xl px-0 sm:px-6 lg:px-8">
+        <div className="navy-grid-pattern relative overflow-hidden rounded-none bg-[#0A192F] px-4 py-10 shadow-[0_32px_70px_-24px_rgba(10,25,47,0.45)] sm:rounded-3xl sm:p-8 lg:p-12">
           {/* Subtle Ambient Glow */}
           <div
             aria-hidden="true"
@@ -41,7 +41,7 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
 
           <div className="relative grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
             {/* LEFT COLUMN: Contact Form */}
-            <div className="rounded-2xl bg-white p-6 shadow-xl sm:p-8 lg:col-span-7">
+            <div className="min-w-0 rounded-2xl bg-white p-5 shadow-xl sm:p-7 lg:col-span-7 lg:p-8">
               <LeadForm
                 idPrefix="contact-"
                 selectedService={selectedService}
@@ -50,8 +50,8 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
             </div>
 
             {/* RIGHT COLUMN: Direct Contact Info */}
-            <div className="space-y-5 lg:col-span-5">
-              <div className="rounded-2xl border border-white/10 bg-[#0F2547]/80 p-6 backdrop-blur-sm sm:p-7">
+            <div className="min-w-0 space-y-5 lg:col-span-5">
+              <div className="rounded-2xl border border-white/10 bg-[#0F2547]/80 p-5 backdrop-blur-sm sm:p-7">
                 <h3 className="font-heading text-xl font-bold text-white">
                   Direct Contact Details
                 </h3>
@@ -124,7 +124,7 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
                       <dt className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                         Email
                       </dt>
-                      <dd className="mt-0.5 break-all text-sm font-semibold text-white">
+                      <dd className="mt-0.5 break-words text-sm font-semibold text-white">
                         <a
                           href={siteConfig.contact.emailHref}
                           onClick={() =>

@@ -37,7 +37,7 @@ export function WhyChooseSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-10">
           {/* Left Column: Dark Navy Feature Card */}
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <div className="navy-grid-pattern relative flex h-full flex-col justify-between overflow-hidden rounded-2xl bg-[#0A192F] p-7 text-white shadow-[0_24px_56px_-20px_rgba(10,25,47,0.45)] sm:p-9">
               {/* Subtle Royal Blue Glow Accent */}
               <div
@@ -110,7 +110,7 @@ export function WhyChooseSection() {
           </div>
 
           {/* Right Column: Four Value Propositions */}
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-7">
+          <div className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-7">
             {WHY_CHOOSE_ITEMS.map((item) => (
               <div
                 key={item.number}

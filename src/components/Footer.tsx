@@ -218,7 +218,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Legal Bar */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 pb-20 text-xs text-slate-400 sm:flex-row sm:pb-2 sm:pr-20 lg:pr-24">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 pb-20 text-xs text-slate-400 sm:flex-row sm:pb-4 sm:pr-20 lg:pr-24">
           <p>© 2026 DET Technology. All Rights Reserved.</p>
           <div className="flex items-center gap-5">
             <Link

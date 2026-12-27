@@ -200,7 +200,7 @@ export function LeadForm({
   };
 
   const inputBaseClass = (hasError: boolean) =>
-    `mt-1.5 w-full rounded-xl border bg-white px-4 py-2.5 text-sm text-[#0A192F] placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 ${
+    `mt-1.5 w-full rounded-xl border bg-white px-3.5 py-2.5 text-base sm:px-4 sm:text-sm text-[#0A192F] placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 ${
       hasError
         ? "border-red-400 focus:border-red-500 focus:ring-red-100"
         : "border-[#E2E8F0] focus:border-[#2563EB] focus:ring-[#2563EB]/15"
@@ -485,17 +485,17 @@ export function LeadForm({
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="shadow-glow-blue inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3.5 text-[15px] font-semibold text-white transition-all hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-75"
+        className="shadow-glow-blue inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-4 py-3.5 text-sm font-semibold text-white transition-all hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-75 sm:px-6 sm:text-[15px]"
       >
         {status === "submitting" ? (
           <>
-            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+            <Loader2 className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" />
             <span>Submitting Enquiry...</span>
           </>
         ) : (
           <>
-            <span>Request Free Consultation</span>
-            <Send className="h-4 w-4" aria-hidden="true" />
+            <span className="whitespace-nowrap">Request Free Consultation</span>
+            <Send className="h-4 w-4 shrink-0" aria-hidden="true" />
           </>
         )}
       </button>

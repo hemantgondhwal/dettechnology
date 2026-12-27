@@ -85,10 +85,10 @@ export function TestimonialsSection() {
                   CL
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate font-heading text-sm font-bold text-[#0A192F]">
+                  <p className="font-heading text-sm font-bold text-[#0A192F]">
                     {item.name}
                   </p>
-                  <p className="truncate text-xs text-slate-500">
+                  <p className="text-xs leading-snug text-slate-500 break-words">
                     {item.designation} &bull; {item.company}
                   </p>
                 </div>

@@ -84,7 +84,7 @@ export function LeadModalProvider({ children }: { children: React.ReactNode }) {
 
       {isOpen ? (
         <div
-          className="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-5"
+          className="fixed inset-0 z-[80] flex items-center justify-center p-2.5 sm:p-5"
           role="dialog"
           aria-modal="true"
           aria-labelledby="lead-modal-heading"
@@ -125,14 +125,14 @@ export function LeadModalProvider({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={closeLeadModal}
                 aria-label="Close consultation form"
-                className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white transition-colors hover:bg-white/20"
+                className="absolute right-3.5 top-3.5 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white transition-colors hover:bg-white/20 sm:h-11 sm:w-11"
               >
-                <X className="h-4.5 w-4.5" aria-hidden="true" />
+                <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
             {/* Scrollable Form Body */}
-            <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-7 sm:py-6">
+            <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-7 sm:py-6">
               <LeadForm
                 key={options.service || options.source || "modal"}
                 idPrefix="modal-"

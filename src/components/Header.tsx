@@ -155,9 +155,9 @@ export function Header() {
             href={siteConfig.contact.phoneHref}
             onClick={handleCallClick}
             aria-label="Call DET Technology"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white text-[#0A192F] transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white text-[#0A192F] transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
           >
-            <Phone className="h-4 w-4" aria-hidden="true" />
+            <Phone className="h-4.5 w-4.5" aria-hidden="true" />
           </a>
           <button
             type="button"
@@ -174,7 +174,7 @@ export function Header() {
                 source: "header_tablet_get_free_audit",
               });
             }}
-            className="hidden sm:inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#2563EB] px-3.5 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#1D4ED8]"
+            className="hidden sm:inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-xl bg-[#2563EB] px-4 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#1D4ED8]"
           >
             <span>Get Free Audit</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -185,7 +185,7 @@ export function Header() {
             aria-label="Open navigation menu"
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white text-[#0A192F] transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
+            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-[#E2E8F0] bg-white text-[#0A192F] transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
           >
             <Menu className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -207,8 +207,10 @@ export function Header() {
         id="mobile-nav-drawer"
         aria-label="Mobile navigation"
         aria-hidden={!mobileOpen}
-        className={`fixed right-0 top-0 z-[70] flex h-dvh w-[84%] max-w-xs flex-col bg-white shadow-2xl transition-transform duration-300 ease-out lg:hidden ${
-          mobileOpen ? "translate-x-0" : "translate-x-full"
+        className={`fixed right-0 top-0 z-[70] flex h-dvh w-[84%] max-w-xs flex-col bg-white shadow-2xl transition-all duration-300 ease-out lg:hidden ${
+          mobileOpen
+            ? "visible translate-x-0 pointer-events-auto"
+            : "invisible translate-x-full pointer-events-none"
         }`}
       >
         <div className="flex items-center justify-between border-b border-[#E2E8F0] px-5 py-4">
@@ -266,7 +268,7 @@ export function Header() {
                 source: "mobile_drawer_get_free_audit",
               });
             }}
-            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#1D4ED8]"
+            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#1D4ED8] sm:hidden"
           >
             <span>Get Free Audit</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

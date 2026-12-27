@@ -20,47 +20,88 @@ function WhatsAppIcon({ className = "h-6 w-6" }: { className?: string }) {
 
 export function FloatingActions() {
   return (
-    <div
-      aria-label="Quick contact actions"
-      className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6"
-    >
-      {/* Button 1: Phone Call */}
-      <a
-        href={siteConfig.contact.phoneHref}
-        aria-label="Call DET Technology"
-        onClick={() =>
-          trackConversionEvent({
-            event: "phone_call_click",
-            label: "floating_call_button",
-          })
-        }
-        className="group relative flex h-12 w-12 items-center justify-center rounded-full bg-[#0A192F] text-white shadow-[0_10px_28px_-6px_rgba(10,25,47,0.45)] ring-2 ring-white transition-all duration-200 hover:scale-110 hover:bg-[#2563EB] sm:h-[52px] sm:w-[52px]"
+    <>
+      {/* Mobile (< 640px): Fixed bottom quick-action bar — zero overlap over right-edge CTAs, forms, or FAQ chevrons */}
+      <div
+        aria-label="Quick contact actions"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E2E8F0] bg-white/95 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_-12px_rgba(10,25,47,0.16)] backdrop-blur-md sm:hidden"
       >
-        <span className="pointer-events-none absolute right-full mr-3 hidden whitespace-nowrap rounded-lg bg-[#0A192F] px-3 py-1.5 text-xs font-semibold text-white opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 sm:block">
-          Call Us
-        </span>
-        <Phone className="h-5 w-5" aria-hidden="true" />
-      </a>
+        <div className="grid grid-cols-2 gap-2.5">
+          <a
+            href={siteConfig.contact.phoneHref}
+            aria-label="Call DET Technology"
+            onClick={() =>
+              trackConversionEvent({
+                event: "phone_call_click",
+                label: "mobile_bar_call_button",
+              })
+            }
+            className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#0A192F] px-3 py-2.5 text-sm font-semibold text-white transition-colors active:bg-[#2563EB]"
+          >
+            <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>Call Us</span>
+          </a>
 
-      {/* Button 2: WhatsApp */}
-      <a
-        href={siteConfig.contact.whatsappHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp with DET Technology"
-        onClick={() =>
-          trackConversionEvent({
-            event: "whatsapp_click",
-            label: "floating_whatsapp_button",
-          })
-        }
-        className="group relative flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_28px_-6px_rgba(37,211,102,0.55)] ring-2 ring-white transition-all duration-200 hover:scale-110 hover:brightness-95 sm:h-[52px] sm:w-[52px]"
+          <a
+            href={siteConfig.contact.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat on WhatsApp with DET Technology"
+            onClick={() =>
+              trackConversionEvent({
+                event: "whatsapp_click",
+                label: "mobile_bar_whatsapp_button",
+              })
+            }
+            className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#25D366] px-3 py-2.5 text-sm font-semibold text-[#0A192F] transition-all active:brightness-95"
+          >
+            <WhatsAppIcon className="h-4.5 w-4.5 shrink-0" />
+            <span>WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      {/* Tablet & Desktop (>= 640px): Fixed bottom-right circular buttons */}
+      <div
+        aria-label="Quick contact actions"
+        className="fixed bottom-6 right-6 z-40 hidden flex-col items-end gap-3 sm:flex"
       >
-        <span className="pointer-events-none absolute right-full mr-3 hidden whitespace-nowrap rounded-lg bg-[#0A192F] px-3 py-1.5 text-xs font-semibold text-white opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 sm:block">
-          Chat on WhatsApp
-        </span>
-        <WhatsAppIcon className="h-6 w-6" />
-      </a>
-    </div>
+        <a
+          href={siteConfig.contact.phoneHref}
+          aria-label="Call DET Technology"
+          onClick={() =>
+            trackConversionEvent({
+              event: "phone_call_click",
+              label: "floating_call_button",
+            })
+          }
+          className="group relative flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#0A192F] text-white shadow-[0_10px_28px_-6px_rgba(10,25,47,0.45)] ring-2 ring-white transition-all duration-200 hover:scale-110 hover:bg-[#2563EB]"
+        >
+          <span className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-lg bg-[#0A192F] px-3 py-1.5 text-xs font-semibold text-white opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+            Call Us
+          </span>
+          <Phone className="h-5 w-5" aria-hidden="true" />
+        </a>
+
+        <a
+          href={siteConfig.contact.whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat on WhatsApp with DET Technology"
+          onClick={() =>
+            trackConversionEvent({
+              event: "whatsapp_click",
+              label: "floating_whatsapp_button",
+            })
+          }
+          className="group relative flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_28px_-6px_rgba(37,211,102,0.55)] ring-2 ring-white transition-all duration-200 hover:scale-110 hover:brightness-95"
+        >
+          <span className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-lg bg-[#0A192F] px-3 py-1.5 text-xs font-semibold text-white opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+            Chat on WhatsApp
+          </span>
+          <WhatsAppIcon className="h-6 w-6" />
+        </a>
+      </div>
+    </>
   );
 }
