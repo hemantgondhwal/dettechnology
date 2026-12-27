@@ -4,10 +4,16 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   AlertCircle,
+  ArrowRight,
+  Building2,
   CheckCircle2,
+  ChevronDown,
+  Layers,
   Loader2,
-  Send,
-  ShieldCheck,
+  Lock,
+  Mail,
+  Phone,
+  User,
 } from "lucide-react";
 import { FORM_SERVICE_OPTIONS } from "@/lib/content";
 import { leadSchema } from "@/lib/validation";
@@ -17,6 +23,7 @@ interface LeadFormProps {
   selectedService?: string;
   idPrefix?: string;
   trackingLabel?: string;
+  compact?: boolean;
   onSuccess?: () => void;
 }
 
@@ -51,6 +58,7 @@ export function LeadForm({
   selectedService,
   idPrefix = "",
   trackingLabel = "contact_form_submit",
+  compact = false,
   onSuccess,
 }: LeadFormProps) {
   const [form, setForm] = useState<FormState>(() => ({
@@ -199,32 +207,40 @@ export function LeadForm({
     }
   };
 
-  const inputBaseClass = (hasError: boolean) =>
-    `mt-1.5 w-full rounded-xl border bg-white px-3.5 py-2.5 text-base sm:px-4 sm:text-sm text-[#0A192F] placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 ${
+  const labelClass =
+    "block text-[12px] font-medium leading-none text-[#0F2547]";
+
+  const inputClass = (hasError: boolean, isSelect = false) =>
+    `w-full rounded-lg border pl-9 ${
+      isSelect ? "pr-9 appearance-none cursor-pointer" : "pr-3"
+    } py-2 text-base sm:text-[13.5px] leading-snug text-[#0A192F] placeholder:text-slate-400 transition-all focus:outline-none focus:ring-3 ${
       hasError
-        ? "border-red-400 focus:border-red-500 focus:ring-red-100"
-        : "border-[#E2E8F0] focus:border-[#2563EB] focus:ring-[#2563EB]/15"
+        ? "border-red-400 bg-red-50/40 focus:border-red-500 focus:ring-red-100"
+        : "border-[#CBD5E1]/90 bg-[#F8FAFC]/80 hover:border-slate-300 focus:border-[#2563EB] focus:bg-white focus:ring-[#2563EB]/12"
     }`;
+
+  const iconClass =
+    "pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-[#2563EB]";
 
   if (status === "success") {
     return (
       <div
         role="status"
         aria-live="polite"
-        className="flex flex-col items-center justify-center py-8 text-center"
+        className="flex flex-col items-center justify-center py-6 text-center"
       >
-        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
-          <CheckCircle2 className="h-9 w-9" aria-hidden="true" />
+        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 ring-8 ring-emerald-50/50">
+          <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
         </span>
-        <h3 className="mt-5 font-heading text-2xl font-bold text-[#0A192F]">
+        <h3 className="mt-4 font-heading text-lg font-bold text-[#0A192F]">
           Enquiry Received
         </h3>
-        <p className="mt-3 max-w-md text-sm leading-relaxed text-[#475569] sm:text-[15px]">
+        <p className="mt-2 max-w-xs text-[13px] leading-relaxed text-[#475569]">
           {serverMessage}
         </p>
         {referenceId ? (
-          <p className="mt-4 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs font-medium text-slate-600">
-            Reference ID:{" "}
+          <p className="mt-3 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-[11px] font-medium text-slate-600">
+            Ref:{" "}
             <span className="font-mono font-semibold text-[#0A192F]">
               {referenceId}
             </span>
@@ -237,7 +253,7 @@ export function LeadForm({
             setServerMessage("");
             setReferenceId("");
           }}
-          className="mt-6 inline-flex items-center justify-center rounded-xl border border-[#E2E8F0] px-5 py-2.5 text-sm font-semibold text-[#0A192F] transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
+          className="mt-5 inline-flex cursor-pointer items-center justify-center rounded-lg border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-semibold text-[#0A192F] transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
         >
           Submit Another Enquiry
         </button>
@@ -246,7 +262,11 @@ export function LeadForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-4">
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      className={compact ? "space-y-3" : "space-y-3.5"}
+    >
       {/* Honeypot field for spam bots */}
       <div
         aria-hidden="true"
@@ -267,40 +287,40 @@ export function LeadForm({
       {status === "error" && serverMessage ? (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>{serverMessage}</span>
         </div>
       ) : null}
 
-      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+      <div className={compact ? "space-y-3" : "grid grid-cols-1 gap-3.5 sm:grid-cols-2"}>
         <div>
-          <label
-            htmlFor={fieldId("fullName")}
-            className="block text-xs font-semibold uppercase tracking-wide text-[#0A192F]"
-          >
-            Full Name <span className="text-red-500">*</span>
+          <label htmlFor={fieldId("fullName")} className={labelClass}>
+            Full name <span className="text-red-500">*</span>
           </label>
-          <input
-            id={fieldId("fullName")}
-            name="fullName"
-            type="text"
-            required
-            autoComplete="name"
-            placeholder="e.g. Rajesh Sharma"
-            value={form.fullName}
-            onChange={(e) => updateField("fullName", e.target.value)}
-            aria-invalid={Boolean(fieldErrors.fullName)}
-            aria-describedby={
-              fieldErrors.fullName ? fieldId("fullName-error") : undefined
-            }
-            className={inputBaseClass(Boolean(fieldErrors.fullName))}
-          />
+          <div className="group relative mt-1.5">
+            <User className={iconClass} aria-hidden="true" />
+            <input
+              id={fieldId("fullName")}
+              name="fullName"
+              type="text"
+              required
+              autoComplete="name"
+              placeholder="Your full name"
+              value={form.fullName}
+              onChange={(e) => updateField("fullName", e.target.value)}
+              aria-invalid={Boolean(fieldErrors.fullName)}
+              aria-describedby={
+                fieldErrors.fullName ? fieldId("fullName-error") : undefined
+              }
+              className={inputClass(Boolean(fieldErrors.fullName))}
+            />
+          </div>
           {fieldErrors.fullName ? (
             <p
               id={fieldId("fullName-error")}
-              className="mt-1 text-xs font-medium text-red-600"
+              className="mt-1 text-[11px] font-medium text-red-600"
             >
               {fieldErrors.fullName}
             </p>
@@ -308,32 +328,32 @@ export function LeadForm({
         </div>
 
         <div>
-          <label
-            htmlFor={fieldId("phone")}
-            className="block text-xs font-semibold uppercase tracking-wide text-[#0A192F]"
-          >
-            Phone / WhatsApp Number <span className="text-red-500">*</span>
+          <label htmlFor={fieldId("phone")} className={labelClass}>
+            Phone / WhatsApp <span className="text-red-500">*</span>
           </label>
-          <input
-            id={fieldId("phone")}
-            name="phone"
-            type="tel"
-            inputMode="tel"
-            required
-            autoComplete="tel"
-            placeholder="+91 98XXXXXXXX"
-            value={form.phone}
-            onChange={(e) => updateField("phone", e.target.value)}
-            aria-invalid={Boolean(fieldErrors.phone)}
-            aria-describedby={
-              fieldErrors.phone ? fieldId("phone-error") : undefined
-            }
-            className={inputBaseClass(Boolean(fieldErrors.phone))}
-          />
+          <div className="group relative mt-1.5">
+            <Phone className={iconClass} aria-hidden="true" />
+            <input
+              id={fieldId("phone")}
+              name="phone"
+              type="tel"
+              inputMode="tel"
+              required
+              autoComplete="tel"
+              placeholder="+91 98XXXXXXXX"
+              value={form.phone}
+              onChange={(e) => updateField("phone", e.target.value)}
+              aria-invalid={Boolean(fieldErrors.phone)}
+              aria-describedby={
+                fieldErrors.phone ? fieldId("phone-error") : undefined
+              }
+              className={inputClass(Boolean(fieldErrors.phone))}
+            />
+          </div>
           {fieldErrors.phone ? (
             <p
               id={fieldId("phone-error")}
-              className="mt-1 text-xs font-medium text-red-600"
+              className="mt-1 text-[11px] font-medium text-red-600"
             >
               {fieldErrors.phone}
             </p>
@@ -341,33 +361,33 @@ export function LeadForm({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+      <div className={compact ? "space-y-3" : "grid grid-cols-1 gap-3.5 sm:grid-cols-2"}>
         <div>
-          <label
-            htmlFor={fieldId("email")}
-            className="block text-xs font-semibold uppercase tracking-wide text-[#0A192F]"
-          >
-            Email Address <span className="text-red-500">*</span>
+          <label htmlFor={fieldId("email")} className={labelClass}>
+            Work email <span className="text-red-500">*</span>
           </label>
-          <input
-            id={fieldId("email")}
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-            placeholder="you@company.com"
-            value={form.email}
-            onChange={(e) => updateField("email", e.target.value)}
-            aria-invalid={Boolean(fieldErrors.email)}
-            aria-describedby={
-              fieldErrors.email ? fieldId("email-error") : undefined
-            }
-            className={inputBaseClass(Boolean(fieldErrors.email))}
-          />
+          <div className="group relative mt-1.5">
+            <Mail className={iconClass} aria-hidden="true" />
+            <input
+              id={fieldId("email")}
+              name="email"
+              type="email"
+              required
+              autoComplete="email"
+              placeholder="you@company.com"
+              value={form.email}
+              onChange={(e) => updateField("email", e.target.value)}
+              aria-invalid={Boolean(fieldErrors.email)}
+              aria-describedby={
+                fieldErrors.email ? fieldId("email-error") : undefined
+              }
+              className={inputClass(Boolean(fieldErrors.email))}
+            />
+          </div>
           {fieldErrors.email ? (
             <p
               id={fieldId("email-error")}
-              className="mt-1 text-xs font-medium text-red-600"
+              className="mt-1 text-[11px] font-medium text-red-600"
             >
               {fieldErrors.email}
             </p>
@@ -375,33 +395,33 @@ export function LeadForm({
         </div>
 
         <div>
-          <label
-            htmlFor={fieldId("businessName")}
-            className="block text-xs font-semibold uppercase tracking-wide text-[#0A192F]"
-          >
-            Business Name <span className="text-red-500">*</span>
+          <label htmlFor={fieldId("businessName")} className={labelClass}>
+            Business name <span className="text-red-500">*</span>
           </label>
-          <input
-            id={fieldId("businessName")}
-            name="businessName"
-            type="text"
-            required
-            autoComplete="organization"
-            placeholder="Your company or brand"
-            value={form.businessName}
-            onChange={(e) => updateField("businessName", e.target.value)}
-            aria-invalid={Boolean(fieldErrors.businessName)}
-            aria-describedby={
-              fieldErrors.businessName
-                ? fieldId("businessName-error")
-                : undefined
-            }
-            className={inputBaseClass(Boolean(fieldErrors.businessName))}
-          />
+          <div className="group relative mt-1.5">
+            <Building2 className={iconClass} aria-hidden="true" />
+            <input
+              id={fieldId("businessName")}
+              name="businessName"
+              type="text"
+              required
+              autoComplete="organization"
+              placeholder="Company or brand name"
+              value={form.businessName}
+              onChange={(e) => updateField("businessName", e.target.value)}
+              aria-invalid={Boolean(fieldErrors.businessName)}
+              aria-describedby={
+                fieldErrors.businessName
+                  ? fieldId("businessName-error")
+                  : undefined
+              }
+              className={inputClass(Boolean(fieldErrors.businessName))}
+            />
+          </div>
           {fieldErrors.businessName ? (
             <p
               id={fieldId("businessName-error")}
-              className="mt-1 text-xs font-medium text-red-600"
+              className="mt-1 text-[11px] font-medium text-red-600"
             >
               {fieldErrors.businessName}
             </p>
@@ -410,35 +430,44 @@ export function LeadForm({
       </div>
 
       <div>
-        <label
-          htmlFor={fieldId("service")}
-          className="block text-xs font-semibold uppercase tracking-wide text-[#0A192F]"
-        >
-          Service Required <span className="text-red-500">*</span>
+        <label htmlFor={fieldId("service")} className={labelClass}>
+          Service required <span className="text-red-500">*</span>
         </label>
-        <select
-          id={fieldId("service")}
-          name="service"
-          required
-          value={form.service}
-          onChange={(e) => updateField("service", e.target.value)}
-          aria-invalid={Boolean(fieldErrors.service)}
-          aria-describedby={
-            fieldErrors.service ? fieldId("service-error") : undefined
-          }
-          className={inputBaseClass(Boolean(fieldErrors.service))}
-        >
-          <option value="">Select a service</option>
-          {FORM_SERVICE_OPTIONS.map((option) => (
-            <option key={option} value={option}>
-              {option}
-            </option>
-          ))}
-        </select>
+        <div className="group relative mt-1.5">
+          <Layers className={iconClass} aria-hidden="true" />
+          <select
+            id={fieldId("service")}
+            name="service"
+            required
+            value={form.service}
+            onChange={(e) => updateField("service", e.target.value)}
+            aria-invalid={Boolean(fieldErrors.service)}
+            aria-describedby={
+              fieldErrors.service ? fieldId("service-error") : undefined
+            }
+            style={{
+              appearance: "none",
+              WebkitAppearance: "none",
+              MozAppearance: "none",
+            }}
+            className={inputClass(Boolean(fieldErrors.service), true)}
+          >
+            <option value="">Select a service</option>
+            {FORM_SERVICE_OPTIONS.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+          <ChevronDown
+            aria-hidden="true"
+            className="pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400"
+          />
+        </div>
         {fieldErrors.service ? (
           <p
             id={fieldId("service-error")}
-            className="mt-1 text-xs font-medium text-red-600"
+            className="mt-1 text-[11px] font-medium text-red-600"
           >
             {fieldErrors.service}
           </p>
@@ -446,8 +475,8 @@ export function LeadForm({
       </div>
 
       {/* Consent Checkbox */}
-      <div>
-        <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-[#475569]">
+      <div className="pt-0.5">
+        <label className="flex cursor-pointer items-start gap-2 text-[11.5px] leading-snug text-[#475569]">
           <input
             id={fieldId("consent")}
             name="consent"
@@ -458,14 +487,13 @@ export function LeadForm({
             aria-describedby={
               fieldErrors.consent ? fieldId("consent-error") : undefined
             }
-            className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#CBD5E1] text-[#2563EB] focus:ring-[#2563EB]"
+            className="mt-0.5 h-3.5 w-3.5 shrink-0 rounded border-[#CBD5E1] text-[#2563EB] focus:ring-[#2563EB]"
           />
           <span>
-            I agree to be contacted by DET Technology via phone, WhatsApp, or
-            email regarding my enquiry, in accordance with the{" "}
+            I agree to be contacted by DET Technology in line with the{" "}
             <Link
               href="/privacy-policy"
-              className="font-semibold text-[#2563EB] underline-offset-2 hover:underline"
+              className="font-medium text-[#2563EB] underline-offset-2 hover:underline"
             >
               Privacy Policy
             </Link>
@@ -475,7 +503,7 @@ export function LeadForm({
         {fieldErrors.consent ? (
           <p
             id={fieldId("consent-error")}
-            className="mt-1 text-xs font-medium text-red-600"
+            className="mt-1 text-[11px] font-medium text-red-600"
           >
             {fieldErrors.consent}
           </p>
@@ -485,29 +513,27 @@ export function LeadForm({
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="shadow-glow-blue inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-4 py-3.5 text-sm font-semibold text-white transition-all hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-75 sm:px-6 sm:text-[15px]"
+        className="group inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2.5 text-[13.5px] font-semibold text-white shadow-[0_8px_20px_-8px_rgba(37,99,235,0.6)] transition-all hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-75"
       >
         {status === "submitting" ? (
           <>
             <Loader2 className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" />
-            <span>Submitting Enquiry...</span>
+            <span>Submitting...</span>
           </>
         ) : (
           <>
             <span className="whitespace-nowrap">Request Free Consultation</span>
-            <Send className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <ArrowRight
+              className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
           </>
         )}
       </button>
 
-      <p className="flex items-center justify-center gap-1.5 text-center text-xs text-slate-500">
-        <ShieldCheck
-          className="h-3.5 w-3.5 text-[#2563EB]"
-          aria-hidden="true"
-        />
-        <span>
-          Your details are kept confidential and protected against spam.
-        </span>
+      <p className="flex items-center justify-center gap-1.5 text-center text-[11px] text-slate-500">
+        <Lock className="h-3 w-3 shrink-0 text-[#2563EB]" aria-hidden="true" />
+        <span>100% confidential &bull; No obligation</span>
       </p>
     </form>
   );

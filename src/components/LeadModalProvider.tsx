@@ -8,7 +8,7 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { Sparkles, X } from "lucide-react";
+import { X } from "lucide-react";
 import { LeadForm } from "./LeadForm";
 
 export interface OpenLeadModalOptions {
@@ -35,7 +35,7 @@ export function useLeadModal() {
 
 const DEFAULT_HEADING = "Get Your Free Growth Audit";
 const DEFAULT_SUBHEADING =
-  "Share a few details about your business. Our team will connect with you to discuss practical growth opportunities.";
+  "Share your details and our team will reach out shortly.";
 
 export function LeadModalProvider({ children }: { children: React.ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -84,7 +84,7 @@ export function LeadModalProvider({ children }: { children: React.ReactNode }) {
 
       {isOpen ? (
         <div
-          className="fixed inset-0 z-[80] flex items-center justify-center p-2.5 sm:p-5"
+          className="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-5"
           role="dialog"
           aria-modal="true"
           aria-labelledby="lead-modal-heading"
@@ -93,29 +93,28 @@ export function LeadModalProvider({ children }: { children: React.ReactNode }) {
           <div
             aria-hidden="true"
             onClick={closeLeadModal}
-            className="absolute inset-0 bg-[#0A192F]/70 backdrop-blur-[3px] transition-opacity"
+            className="absolute inset-0 bg-[#0A192F]/65 backdrop-blur-[3px] transition-opacity"
           />
 
-          {/* Dialog Panel */}
-          <div className="animate-modal-enter relative z-10 flex max-h-[92dvh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-white shadow-[0_32px_80px_-20px_rgba(10,25,47,0.55)] ring-1 ring-white/20">
-            {/* Dark Navy Header */}
-            <div className="navy-grid-pattern relative shrink-0 bg-[#0A192F] px-5 py-5 pr-14 text-white sm:px-7">
+          {/* Compact Executive Dialog Panel */}
+          <div className="animate-modal-enter relative z-10 flex max-h-[92dvh] w-full max-w-[430px] flex-col overflow-hidden rounded-2xl bg-white shadow-[0_28px_72px_-16px_rgba(10,25,47,0.55)] ring-1 ring-slate-900/10">
+            {/* Slim Navy Accent Header */}
+            <div className="navy-grid-pattern relative shrink-0 border-b border-white/10 bg-[#0A192F] px-5 py-4 pr-14 text-white sm:px-6">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[#2563EB]/35 blur-2xl"
+                className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-[#2563EB]/35 blur-2xl"
               />
               <div className="relative">
-                <p className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-blue-200">
-                  <Sparkles className="h-3 w-3" aria-hidden="true" />
-                  No Obligation Consultation
+                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-blue-300">
+                  DET Technology
                 </p>
                 <h2
                   id="lead-modal-heading"
-                  className="mt-2 font-heading text-xl font-extrabold tracking-tight text-white sm:text-2xl"
+                  className="mt-1 font-heading text-lg font-bold leading-snug tracking-tight text-white sm:text-[19px]"
                 >
                   {options.heading || DEFAULT_HEADING}
                 </h2>
-                <p className="mt-1 text-xs leading-relaxed text-slate-300 sm:text-sm">
+                <p className="mt-0.5 text-xs leading-relaxed text-slate-300">
                   {options.subheading || DEFAULT_SUBHEADING}
                 </p>
               </div>
@@ -125,17 +124,18 @@ export function LeadModalProvider({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={closeLeadModal}
                 aria-label="Close consultation form"
-                className="absolute right-3.5 top-3.5 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white transition-colors hover:bg-white/20 sm:h-11 sm:w-11"
+                className="absolute right-3.5 top-3.5 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/15 bg-white/10 text-white transition-colors hover:bg-white/20"
               >
-                <X className="h-5 w-5" aria-hidden="true" />
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
-            {/* Scrollable Form Body */}
-            <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-7 sm:py-6">
+            {/* Compact Scrollable Form Body */}
+            <div className="flex-1 overflow-y-auto px-5 py-4 sm:px-6 sm:py-5">
               <LeadForm
                 key={options.service || options.source || "modal"}
                 idPrefix="modal-"
+                compact
                 selectedService={options.service}
                 trackingLabel={options.source || "lead_modal_submit"}
               />

@@ -39,9 +39,17 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
             </p>
           </div>
 
-          <div className="relative grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-            {/* LEFT COLUMN: Contact Form */}
-            <div className="min-w-0 rounded-2xl bg-white p-5 shadow-xl sm:p-7 lg:col-span-7 lg:p-8">
+          <div className="relative grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-10">
+            {/* LEFT COLUMN: Compact Executive Contact Form */}
+            <div className="mx-auto min-w-0 w-full max-w-[490px] rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_20px_50px_-16px_rgba(0,0,0,0.35)] sm:p-6 lg:col-span-6 lg:mx-0 lg:max-w-none">
+              <div className="mb-4 border-b border-[#E2E8F0] pb-3.5">
+                <h3 className="font-heading text-lg font-bold tracking-tight text-[#0A192F]">
+                  Request a Free Consultation
+                </h3>
+                <p className="mt-0.5 text-xs text-slate-500">
+                  Takes less than 30 seconds — our team will follow up shortly.
+                </p>
+              </div>
               <LeadForm
                 idPrefix="contact-"
                 selectedService={selectedService}
@@ -50,7 +58,7 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
             </div>
 
             {/* RIGHT COLUMN: Direct Contact Info */}
-            <div className="min-w-0 space-y-5 lg:col-span-5">
+            <div className="min-w-0 space-y-5 lg:col-span-6">
               <div className="rounded-2xl border border-white/10 bg-[#0F2547]/80 p-5 backdrop-blur-sm sm:p-7">
                 <h3 className="font-heading text-xl font-bold text-white">
                   Direct Contact Details
