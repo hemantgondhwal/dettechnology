@@ -21,7 +21,8 @@ export type ServiceIconName =
   | "monitor"
   | "layout"
   | "video"
-  | "palette";
+  | "palette"
+  | "share-2";
 
 export interface ServiceItem {
   id: string;
@@ -155,6 +156,21 @@ export const SERVICES: ServiceItem[] = [
     icon: "palette",
     accentNote: "Visual Identity",
   },
+  {
+    id: "social-media-marketing",
+    title: "Social Media Marketing",
+    shortTitle: "Social Media Marketing",
+    formOption: "Social Media Marketing",
+    description:
+      "Build brand awareness, engage your target audience, and grow your online community across Instagram, Facebook, LinkedIn, and YouTube with consistent content strategies.",
+    deliverables: [
+      "Monthly content & posting calendars",
+      "Reels, captions & audience engagement",
+      "Page growth & insights reporting",
+    ],
+    icon: "share-2",
+    accentNote: "Social Growth",
+  },
 ];
 
 export const FORM_SERVICE_OPTIONS = [
@@ -166,6 +182,7 @@ export const FORM_SERVICE_OPTIONS = [
   "Landing Page Creation",
   "Video Editing",
   "Image & Graphic Creation",
+  "Social Media Marketing",
   "Complete Digital Marketing",
   "Other",
 ] as const;
@@ -353,7 +370,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: "What digital marketing services does DET Technology offer?",
     answer:
-      "DET Technology provides full-stack digital marketing and technology services under one roof: Meta Ads (Facebook and Instagram), Google Ads (Search, Display, YouTube, and Performance Max), Search Engine Optimization (SEO), Google Business Profile optimization, business website creation, conversion-focused landing page design, video editing for Reels and ads, and image and graphic design.",
+      "DET Technology provides full-stack digital marketing and technology services under one roof: Meta Ads (Facebook and Instagram), Google Ads (Search, Display, YouTube, and Performance Max), Search Engine Optimization (SEO), Google Business Profile optimization, social media marketing, business website creation, conversion-focused landing page design, video editing for Reels and ads, and image and graphic design.",
   },
   {
     question: "How can digital marketing help my business grow?",

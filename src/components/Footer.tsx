@@ -35,6 +35,7 @@ const FOOTER_SERVICES = [
   { label: "Landing Page Design", href: "/#services" },
   { label: "Video Editing", href: "/#services" },
   { label: "Graphic Design", href: "/#services" },
+  { label: "Social Media Marketing", href: "/#services" },
 ];
 
 const SOCIAL_ITEMS = [

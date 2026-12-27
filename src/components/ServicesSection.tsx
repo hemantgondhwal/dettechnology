@@ -42,8 +42,8 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
           </p>
         </div>
 
-        {/* 8 Service Cards Grid: 4 desktop / 2 tablet / 1 mobile */}
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {/* 9 Service Cards Grid: 3x3 desktop / 2 tablet / 1 mobile */}
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((service) => (
             <article
               key={service.id}

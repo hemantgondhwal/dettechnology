@@ -6,6 +6,7 @@ import {
   Monitor,
   Palette,
   Search,
+  Share2,
   TrendingUp,
   Video,
 } from "lucide-react";
@@ -34,5 +35,7 @@ export function ServiceIcon({ name, className = "w-5 h-5" }: ServiceIconProps) {
       return <Video className={className} aria-hidden="true" />;
     case "palette":
       return <Palette className={className} aria-hidden="true" />;
+    case "share-2":
+      return <Share2 className={className} aria-hidden="true" />;
   }
 }
