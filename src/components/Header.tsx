@@ -9,11 +9,22 @@ import { trackConversionEvent } from "@/lib/analytics";
 import { Logo } from "./Logo";
 import { useLeadModal } from "./LeadModalProvider";
 
-export function Header() {
+interface HeaderProps {
+  isSubpage?: boolean;
+  defaultService?: string;
+}
+
+export function Header({ isSubpage = false, defaultService }: HeaderProps) {
   const { openLeadModal } = useLeadModal();
   const [scrolled, setScrolled] = useState(false);
-  const [activeId, setActiveId] = useState("home");
+  const [activeId, setActiveId] = useState(isSubpage ? "services" : "home");
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const resolveNavHref = (id: string, href: string) => {
+    if (!isSubpage) return href;
+    if (id === "contact") return "#contact";
+    return `/${href}`;
+  };
 
   useEffect(() => {
     const onScroll = () => {
@@ -25,6 +36,7 @@ export function Header() {
   }, []);
 
   useEffect(() => {
+    if (isSubpage) return;
     const sectionIds = NAV_ITEMS.map((item) => item.id);
     const elements = sectionIds
       .map((id) => document.getElementById(id))
@@ -49,7 +61,7 @@ export function Header() {
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [isSubpage]);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -85,8 +97,8 @@ export function Header() {
       <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Left: Brand Logo */}
         <Link
-          href="#home"
-          aria-label="DET Technology — Back to top"
+          href={isSubpage ? "/" : "#home"}
+          aria-label="DET Technology — Home"
           className="rounded-lg py-1 focus-visible:outline-2 focus-visible:outline-[#2563EB]"
           onClick={() => setMobileOpen(false)}
         >
@@ -98,9 +110,9 @@ export function Header() {
           {NAV_ITEMS.map((item) => {
             const isActive = activeId === item.id;
             return (
-              <a
+              <Link
                 key={item.id}
-                href={item.href}
+                href={resolveNavHref(item.id, item.href)}
                 aria-current={isActive ? "location" : undefined}
                 className={`relative rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
                   isActive
@@ -109,7 +121,7 @@ export function Header() {
                 }`}
               >
                 {item.label}
-              </a>
+              </Link>
             );
           })}
         </nav>
@@ -136,6 +148,7 @@ export function Header() {
                 dedupeKey: "header_get_free_audit",
               });
               openLeadModal({
+                service: defaultService,
                 heading: "Get Your Free Digital Audit",
                 subheading:
                   "Share your business details and website (if any). We'll review your growth opportunities and connect shortly.",
@@ -168,6 +181,7 @@ export function Header() {
                 dedupeKey: "header_tablet_get_free_audit",
               });
               openLeadModal({
+                service: defaultService,
                 heading: "Get Your Free Digital Audit",
                 subheading:
                   "Share your business details and website (if any). We'll review your growth opportunities and connect shortly.",
@@ -231,8 +245,8 @@ export function Header() {
               const isActive = activeId === item.id;
               return (
                 <li key={item.id}>
-                  <a
-                    href={item.href}
+                  <Link
+                    href={resolveNavHref(item.id, item.href)}
                     onClick={() => setMobileOpen(false)}
                     className={`flex items-center justify-between rounded-xl px-4 py-3 text-[15px] font-medium transition-colors ${
                       isActive
@@ -244,7 +258,7 @@ export function Header() {
                     {isActive ? (
                       <span className="h-2 w-2 rounded-full bg-[#2563EB]" />
                     ) : null}
-                  </a>
+                  </Link>
                 </li>
               );
             })}
@@ -262,6 +276,7 @@ export function Header() {
                 dedupeKey: "mobile_drawer_get_free_audit",
               });
               openLeadModal({
+                service: defaultService,
                 heading: "Get Your Free Digital Audit",
                 subheading:
                   "Share your business details and website (if any). We'll review your growth opportunities and connect shortly.",

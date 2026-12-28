@@ -27,15 +27,15 @@ const QUICK_LINKS = [
 ];
 
 const FOOTER_SERVICES = [
-  { label: "Meta Ads", href: "/#services" },
-  { label: "Google Ads", href: "/#services" },
-  { label: "SEO Services", href: "/#services" },
-  { label: "Google Business Profile", href: "/#services" },
-  { label: "Social Media Marketing", href: "/#services" },
-  { label: "Website Development", href: "/#services" },
-  { label: "Landing Page Design", href: "/#services" },
-  { label: "Video Editing", href: "/#services" },
-  { label: "Graphic Design", href: "/#services" },
+  { label: "Meta Ads", href: "/services/meta-ads" },
+  { label: "Google Ads", href: "/services/google-ads" },
+  { label: "SEO Services", href: "/services/seo" },
+  { label: "Google Business Profile", href: "/services/google-business-profile" },
+  { label: "Social Media Marketing", href: "/services/social-media-marketing" },
+  { label: "Website Development", href: "/services/website-creation" },
+  { label: "Landing Page Design", href: "/services/landing-page-creation" },
+  { label: "Video Editing", href: "/services/video-editing" },
+  { label: "Graphic Design", href: "/services/image-graphic-creation" },
 ];
 
 const SOCIAL_ITEMS = [
