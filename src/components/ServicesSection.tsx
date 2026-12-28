@@ -3,7 +3,7 @@
 import React from "react";
 import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
 import { SERVICES } from "@/lib/content";
-import { ServiceIcon } from "./ServiceIcon";
+import { ServiceCreativeBanner } from "./ServiceCreativeBanner";
 import { trackConversionEvent } from "@/lib/analytics";
 import { useLeadModal } from "./LeadModalProvider";
 
@@ -57,24 +57,16 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
           {SERVICES.map((service) => (
             <article
               key={service.id}
-              className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#CBD5E1]/90 bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-[#2563EB]/50 hover:shadow-card-hover"
+              className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#CBD5E1]/90 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-[#2563EB]/50 hover:shadow-card-hover"
             >
-              {/* Subtle top blue accent line (always crisp, brightens on hover) */}
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#2563EB]/25 via-[#2563EB]/45 to-[#1D4ED8]/25 transition-all duration-300 group-hover:from-[#2563EB] group-hover:via-[#2563EB] group-hover:to-[#1D4ED8]"
+              {/* Full-bleed branded creative banner matching each service's color theme */}
+              <ServiceCreativeBanner
+                serviceId={service.id}
+                accentNote={service.accentNote}
               />
 
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#2563EB]/15 bg-[#EFF6FF] text-[#2563EB] shadow-[0_2px_6px_-2px_rgba(37,99,235,0.2)] transition-all duration-300 group-hover:border-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white">
-                  <ServiceIcon name={service.icon} className="h-5 w-5" />
-                </div>
-                <span className="rounded-full border border-[#CBD5E1]/80 bg-[#F8FAFC] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-600">
-                  {service.accentNote}
-                </span>
-              </div>
-
-              <h3 className="mt-5 font-heading text-[18px] font-bold leading-snug text-[#0A192F]">
+              <div className="flex flex-1 flex-col p-6">
+              <h3 className="font-heading text-[18px] font-bold leading-snug text-[#0A192F]">
                 {service.title}
               </h3>
 
@@ -110,6 +102,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                   aria-hidden="true"
                 />
               </button>
+              </div>
             </article>
           ))}
         </div>
