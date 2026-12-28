@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { ArrowRight, Info, Pause, Play, Star } from "lucide-react";
+import { ArrowRight, Pause, Play, Star } from "lucide-react";
 import { REVIEWS_SUMMARY, TESTIMONIALS, type TestimonialItem } from "@/lib/content";
 import { trackConversionEvent } from "@/lib/analytics";
 import { useLeadModal } from "./LeadModalProvider";
@@ -110,25 +110,8 @@ export function TestimonialsSection() {
           </h2>
         </div>
 
-        {/* Editable Sample Disclosure */}
-        <div className="mx-auto mt-5 flex max-w-2xl items-start gap-2 rounded-xl border border-dashed border-[#2563EB]/35 bg-[#EFF6FF]/65 px-3.5 py-2 text-[11.5px] leading-relaxed text-[#0A192F]">
-          <Info
-            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2563EB]"
-            aria-hidden="true"
-          />
-          <span>
-            <strong className="font-semibold">Sample preview:</strong> Names,
-            generated portraits, and copy below are editable mockups until
-            verified client Google reviews are pasted into{" "}
-            <code className="rounded border border-[#CBD5E1] bg-white px-1 py-0.5 font-mono text-[10.5px]">
-              src/lib/content.ts
-            </code>
-            .
-          </span>
-        </div>
-
         {/* Main Review Showcase Row: Left Summary Badge + Right RTL Slider */}
-        <div className="mt-9 grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-6">
+        <div className="mt-10 grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-6">
           {/* Left Google-Style Rating Summary Card */}
           <div className="flex flex-col items-center justify-center rounded-2xl border border-[#CBD5E1]/90 bg-[#F8FAFC] px-6 py-7 text-center shadow-card lg:col-span-3">
             <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#CBD5E1]/80 bg-white shadow-sm">
