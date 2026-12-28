@@ -5,12 +5,12 @@ export interface NavItem {
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: "Home", href: "#home", id: "home" },
-  { label: "Services", href: "#services", id: "services" },
-  { label: "Why Choose Us", href: "#why-choose-us", id: "why-choose-us" },
-  { label: "Portfolio", href: "#portfolio", id: "portfolio" },
-  { label: "Our Process", href: "#process", id: "process" },
-  { label: "Contact", href: "#contact", id: "contact" },
+  { label: "Home", href: "/", id: "home" },
+  { label: "Services", href: "/#services", id: "services" },
+  { label: "Why Choose Us", href: "/why-choose-us", id: "why-choose-us" },
+  { label: "Portfolio", href: "/portfolio", id: "portfolio" },
+  { label: "Our Process", href: "/our-process", id: "process" },
+  { label: "Contact", href: "/contact", id: "contact" },
 ];
 
 export type ServiceIconName =

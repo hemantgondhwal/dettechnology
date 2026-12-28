@@ -17,13 +17,12 @@ import { trackConversionEvent } from "@/lib/analytics";
 import { Logo } from "./Logo";
 
 const QUICK_LINKS = [
-  { label: "Home", href: "/#home" },
-  { label: "About Us", href: "/#why-choose-us" },
+  { label: "Home", href: "/" },
   { label: "Services", href: "/#services" },
-  { label: "Why Choose Us", href: "/#why-choose-us" },
-  { label: "Portfolio", href: "/#portfolio" },
-  { label: "Our Process", href: "/#process" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Why Choose Us", href: "/why-choose-us" },
+  { label: "Portfolio", href: "/portfolio" },
+  { label: "Our Process", href: "/our-process" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const FOOTER_SERVICES = [

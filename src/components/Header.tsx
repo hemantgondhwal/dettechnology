@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowRight, Menu, Phone, X } from "lucide-react";
 import { NAV_ITEMS } from "@/lib/content";
 import { siteConfig } from "@/lib/site-config";
@@ -16,14 +17,25 @@ interface HeaderProps {
 
 export function Header({ isSubpage = false, defaultService }: HeaderProps) {
   const { openLeadModal } = useLeadModal();
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [activeId, setActiveId] = useState(isSubpage ? "services" : "home");
+  const [activeId, setActiveId] = useState("home");
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const getInitialRouteActive = () => {
+    if (pathname.startsWith("/services")) return "services";
+    if (pathname.startsWith("/why-choose-us")) return "why-choose-us";
+    if (pathname.startsWith("/portfolio")) return "portfolio";
+    if (pathname.startsWith("/our-process")) return "process";
+    if (pathname.startsWith("/contact")) return "contact";
+    return activeId;
+  };
+
+  const currentActiveId = pathname === "/" ? activeId : getInitialRouteActive();
+
   const resolveNavHref = (id: string, href: string) => {
-    if (!isSubpage) return href;
-    if (id === "contact") return "#contact";
-    return `/${href}`;
+    if (pathname === "/" && id === "services") return "#services";
+    return href;
   };
 
   useEffect(() => {
@@ -108,7 +120,7 @@ export function Header({ isSubpage = false, defaultService }: HeaderProps) {
         {/* Center: Desktop Navigation */}
         <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1">
           {NAV_ITEMS.map((item) => {
-            const isActive = activeId === item.id;
+            const isActive = currentActiveId === item.id;
             return (
               <Link
                 key={item.id}
@@ -242,7 +254,7 @@ export function Header({ isSubpage = false, defaultService }: HeaderProps) {
         <nav className="flex-1 overflow-y-auto px-4 py-5">
           <ul className="space-y-1">
             {NAV_ITEMS.map((item) => {
-              const isActive = activeId === item.id;
+              const isActive = currentActiveId === item.id;
               return (
                 <li key={item.id}>
                   <Link
