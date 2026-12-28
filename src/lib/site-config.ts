@@ -2,11 +2,11 @@ export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
   "https://www.dettechnology.in";
 
-const phoneDisplay = process.env.NEXT_PUBLIC_PHONE_DISPLAY || "+91XXXXXXXXXX";
-const phoneRaw = process.env.NEXT_PUBLIC_PHONE_RAW || "+91XXXXXXXXXX";
-const whatsappRaw = process.env.NEXT_PUBLIC_WHATSAPP_RAW || "91XXXXXXXXXX";
+const phoneDisplay = process.env.NEXT_PUBLIC_PHONE_DISPLAY || "+91 72920 01133";
+const phoneRaw = process.env.NEXT_PUBLIC_PHONE_RAW || "+917292001133";
+const whatsappRaw = process.env.NEXT_PUBLIC_WHATSAPP_RAW || "917292001133";
 const businessEmail =
-  process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "[YOUR BUSINESS EMAIL]";
+  process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "support@dettechnology.com";
 const businessAddress =
   process.env.NEXT_PUBLIC_BUSINESS_ADDRESS || "[YOUR BUSINESS ADDRESS]";
 
