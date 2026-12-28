@@ -141,6 +141,15 @@
   }
 }
 
+@keyframes marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
 .animate-float-slow {
   animation: float-slow 6s ease-in-out infinite;
 }
@@ -157,6 +166,34 @@
   animation: modal-enter 0.22s ease-out both;
 }
 
+.animate-marquee-rtl {
+  width: max-content;
+  animation: marquee-rtl 46s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .animate-marquee-rtl,
+.marquee-wrapper:focus-within .animate-marquee-rtl,
+.marquee-paused .animate-marquee-rtl {
+  animation-play-state: paused;
+}
+
+/* Slim rounded scrollbar for review quotes */
+.review-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.45) transparent;
+}
+.review-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.review-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.review-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.45);
+  border-radius: 9999px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -164,7 +201,8 @@
   .animate-float-slow,
   .animate-float-delayed,
   .animate-pulse-soft,
-  .animate-modal-enter {
+  .animate-modal-enter,
+  .animate-marquee-rtl {
     animation: none;
   }
 }

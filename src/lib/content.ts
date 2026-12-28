@@ -324,38 +324,160 @@ export interface TestimonialItem {
   name: string;
   designation: string;
   company: string;
+  timeLabel: string;
+  initials: string;
+  avatarBg: string;
+  avatarText: string;
   rating: number;
   isPlaceholder: boolean;
 }
 
+export const REVIEWS_SUMMARY = {
+  /** Replace with verified Google rating (e.g. "Rated 4.8 on Google") and set isVerified: true */
+  isVerified: false,
+  headline: "Client Review Showcase",
+  sublabel: "Replace with verified Google rating",
+  verifiedHeadline: "Rated 4.8 on Google",
+};
+
 export const TESTIMONIALS: TestimonialItem[] = [
   {
-    id: "placeholder-1",
+    id: "review-1",
     quote:
-      "Editable placeholder testimonial: DET Technology structured our digital campaigns clearly and kept communication transparent throughout strategy, setup, and weekly optimization reviews.",
+      "Editable placeholder review: DET Technology structured our digital campaigns clearly and kept communication transparent across strategy, setup, and optimization reviews.",
     name: "[Client Name 1]",
-    designation: "[Founder / Designation]",
-    company: "[Company Name — Local Service]",
+    designation: "Founder",
+    company: "Local Service Business",
+    timeLabel: "Editable slot • Meta Ads",
+    initials: "C1",
+    avatarBg: "bg-[#EFF6FF]",
+    avatarText: "text-[#2563EB]",
     rating: 5,
     isPlaceholder: true,
   },
   {
-    id: "placeholder-2",
+    id: "review-2",
     quote:
-      "Editable placeholder testimonial: Having performance marketing, landing page design, and creative production handled by one team made launching new campaigns straightforward and consistent.",
+      "Editable placeholder review: Having Google Ads, landing pages, and creative production handled under one roof kept our lead generation workflow fast and consistent.",
     name: "[Client Name 2]",
-    designation: "[Marketing Head / Designation]",
-    company: "[Company Name — E-Commerce]",
+    designation: "Marketing Lead",
+    company: "E-Commerce Brand",
+    timeLabel: "Editable slot • Google Ads",
+    initials: "C2",
+    avatarBg: "bg-[#ECFDF5]",
+    avatarText: "text-[#059669]",
     rating: 5,
     isPlaceholder: true,
   },
   {
-    id: "placeholder-3",
+    id: "review-3",
     quote:
-      "Editable placeholder testimonial: Their audit process highlighted practical gaps in our website, SEO structure, and enquiry flow before we committed any advertising spend.",
+      "Editable placeholder review: Their technical SEO audit highlighted practical gaps in our website architecture, keyword targeting, and enquiry flow before scaling spend.",
     name: "[Client Name 3]",
-    designation: "[Director / Designation]",
-    company: "[Company Name — Education / B2B]",
+    designation: "Director",
+    company: "Education Institute",
+    timeLabel: "Editable slot • SEO",
+    initials: "C3",
+    avatarBg: "bg-[#F3E8FF]",
+    avatarText: "text-[#7C3AED]",
+    rating: 5,
+    isPlaceholder: true,
+  },
+  {
+    id: "review-4",
+    quote:
+      "Editable placeholder review: Optimizing our Google Business Profile made our listing clearer, more complete, and far easier for nearby customers to discover and call.",
+    name: "[Client Name 4]",
+    designation: "Owner",
+    company: "Healthcare Clinic",
+    timeLabel: "Editable slot • GBP Local SEO",
+    initials: "C4",
+    avatarBg: "bg-[#FFF7ED]",
+    avatarText: "text-[#EA580C]",
+    rating: 5,
+    isPlaceholder: true,
+  },
+  {
+    id: "review-5",
+    quote:
+      "Editable placeholder review: Consistent monthly social media calendars, sharp captions, and Reels kept our brand active and responsive across Instagram and Facebook.",
+    name: "[Client Name 5]",
+    designation: "Brand Manager",
+    company: "Retail Business",
+    timeLabel: "Editable slot • Social Media",
+    initials: "C5",
+    avatarBg: "bg-[#FDF2F8]",
+    avatarText: "text-[#DB2777]",
+    rating: 5,
+    isPlaceholder: true,
+  },
+  {
+    id: "review-6",
+    quote:
+      "Editable placeholder review: DET Technology built a fast, mobile-friendly business website with clear messaging and simple enquiry options that reflect our brand well.",
+    name: "[Client Name 6]",
+    designation: "Managing Partner",
+    company: "B2B Services Firm",
+    timeLabel: "Editable slot • Website",
+    initials: "C6",
+    avatarBg: "bg-[#E0F2FE]",
+    avatarText: "text-[#0284C7]",
+    rating: 5,
+    isPlaceholder: true,
+  },
+  {
+    id: "review-7",
+    quote:
+      "Editable placeholder review: Dedicated ad landing pages matched our search keywords cleanly and made it effortless for visitors to request a callback on mobile.",
+    name: "[Client Name 7]",
+    designation: "Co-Founder",
+    company: "SaaS Startup",
+    timeLabel: "Editable slot • Landing Page",
+    initials: "C7",
+    avatarBg: "bg-[#EEF2FF]",
+    avatarText: "text-[#4F46E5]",
+    rating: 5,
+    isPlaceholder: true,
+  },
+  {
+    id: "review-8",
+    quote:
+      "Editable placeholder review: Short-form video editing for our Instagram Reels and YouTube Shorts gave our promotional campaigns strong hooks and clean pacing.",
+    name: "[Client Name 8]",
+    designation: "Creator",
+    company: "Coaching Brand",
+    timeLabel: "Editable slot • Video Editing",
+    initials: "C8",
+    avatarBg: "bg-[#FEF2F2]",
+    avatarText: "text-[#DC2626]",
+    rating: 5,
+    isPlaceholder: true,
+  },
+  {
+    id: "review-9",
+    quote:
+      "Editable placeholder review: Every banner, carousel, and thumbnail arrived aligned to our brand colors and typography, ready to publish across ad and social channels.",
+    name: "[Client Name 9]",
+    designation: "Head of Growth",
+    company: "D2C Consumer Brand",
+    timeLabel: "Editable slot • Graphic Design",
+    initials: "C9",
+    avatarBg: "bg-[#F0FDFA]",
+    avatarText: "text-[#0D9488]",
+    rating: 5,
+    isPlaceholder: true,
+  },
+  {
+    id: "review-10",
+    quote:
+      "Editable placeholder review: Structured performance updates and honest recommendations made working with DET Technology smooth from discovery to ongoing optimization.",
+    name: "[Client Name 10]",
+    designation: "Operations Director",
+    company: "Service Provider",
+    timeLabel: "Editable slot • Full-Stack",
+    initials: "C10",
+    avatarBg: "bg-[#FEFCE8]",
+    avatarText: "text-[#CA8A04]",
     rating: 5,
     isPlaceholder: true,
   },
