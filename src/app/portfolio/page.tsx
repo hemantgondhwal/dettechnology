@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
   CheckCircle2,
   ChevronRight,
   GraduationCap,
-  ImageIcon,
   MapPin,
   ShoppingBag,
   Sparkles,
@@ -53,37 +53,32 @@ function BlueprintCard({ study }: { study: CaseStudyItem }) {
   return (
     <article className="overflow-hidden rounded-2xl border border-[#CBD5E1]/90 bg-white shadow-panel">
       <div className="grid grid-cols-1 lg:grid-cols-12">
-        {/* Visual Frame Side */}
-        <div className="navy-grid-pattern relative flex flex-col justify-between bg-gradient-to-br from-[#0A192F] via-[#0F2547] to-[#1D4ED8]/90 p-7 text-white lg:col-span-5">
-          <div className="flex items-start justify-between gap-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10.5px] font-bold uppercase tracking-wider text-blue-100">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              Illustrative Concept
-            </span>
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-blue-100">
-              <Icon className="h-5 w-5" aria-hidden="true" />
-            </span>
-          </div>
-
-          <div className="mt-6 rounded-xl border border-dashed border-white/30 bg-white/[0.07] p-5 backdrop-blur-sm">
-            <div className="flex items-center justify-between text-xs font-medium text-blue-100">
-              <span className="inline-flex items-center gap-2">
-                <ImageIcon className="h-4 w-4" aria-hidden="true" />
-                {study.screenshotPlaceholderLabel}
+        {/* Full-bleed Visual Photo Side */}
+        <div className="relative min-h-[260px] overflow-hidden bg-[#0A192F] sm:min-h-[320px] lg:col-span-5 lg:min-h-full">
+          <Image
+            src={study.imageSrc}
+            alt={study.imageAlt}
+            fill
+            sizes="(max-width: 1024px) 100vw, 42vw"
+            className="object-cover transition-transform duration-500 hover:scale-105"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A192F]/70 via-[#0A192F]/15 to-[#0A192F]/45"
+          />
+          <div className="relative z-10 flex h-full flex-col justify-between p-5 sm:p-6">
+            <div className="flex items-start justify-between gap-3">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#0A192F]/70 px-3 py-1 text-[10.5px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
+                <Sparkles className="h-3.5 w-3.5 text-blue-300" aria-hidden="true" />
+                Illustrative Concept
               </span>
-              <span className="rounded bg-white/15 px-2 py-0.5 text-[10px] uppercase tracking-wider">
-                Editable
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/25 bg-[#0A192F]/70 text-white backdrop-blur-md">
+                <Icon className="h-5 w-5" aria-hidden="true" />
               </span>
             </div>
-            <div className="mt-4 grid grid-cols-3 gap-2.5">
-              {[1, 2, 3].map((slot) => (
-                <div key={slot} className="rounded-lg bg-white/10 p-3">
-                  <div className="h-1.5 w-10 rounded-full bg-blue-300/60" />
-                  <div className="mt-2 h-2.5 w-full rounded bg-white/25" />
-                  <div className="mt-1.5 h-2 w-2/3 rounded bg-white/15" />
-                </div>
-              ))}
-            </div>
+            <p className="w-fit rounded-lg border border-white/20 bg-[#0A192F]/70 px-3 py-1.5 text-[11px] font-semibold text-blue-100 backdrop-blur-md">
+              {study.category}
+            </p>
           </div>
         </div>
 

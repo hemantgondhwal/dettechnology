@@ -236,6 +236,8 @@ export interface CaseStudyItem {
   focusAreas: string[];
   metricPlaceholderLabel: string;
   screenshotPlaceholderLabel: string;
+  imageSrc: string;
+  imageAlt: string;
   theme: "local" | "ecommerce" | "education";
 }
 
@@ -253,6 +255,9 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     ],
     metricPlaceholderLabel: "Verified metrics slot — add actual client enquiries & CPL",
     screenshotPlaceholderLabel: "Campaign visual / Maps snapshot slot",
+    imageSrc: "/images/portfolio/local-service.jpg",
+    imageAlt:
+      "Smartphone displaying a local map with a glowing location pin inside a modern service business storefront",
     theme: "local",
   },
   {
@@ -268,6 +273,9 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     ],
     metricPlaceholderLabel: "Verified metrics slot — add actual ROAS & order data",
     screenshotPlaceholderLabel: "Ad creative & store funnel slot",
+    imageSrc: "/images/portfolio/ecommerce-sales.jpg",
+    imageAlt:
+      "Modern e-commerce marketing workspace featuring a laptop, smartphone, product packaging, and shopping bags",
     theme: "ecommerce",
   },
   {
@@ -283,6 +291,9 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     ],
     metricPlaceholderLabel: "Verified metrics slot — add actual organic traffic & enquiries",
     screenshotPlaceholderLabel: "SERP & landing page preview slot",
+    imageSrc: "/images/portfolio/education-growth.jpg",
+    imageAlt:
+      "Young Indian students collaborating on laptops inside a modern glass-walled coaching campus lounge",
     theme: "education",
   },
 ];

@@ -1,13 +1,13 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import {
   ArrowRight,
   GraduationCap,
   MapPin,
   ShoppingBag,
   Sparkles,
-  ImageIcon,
   CheckCircle2,
 } from "lucide-react";
 import { CASE_STUDIES, type CaseStudyItem } from "@/lib/content";
@@ -23,47 +23,27 @@ function CaseStudyVisual({ item }: { item: CaseStudyItem }) {
         : GraduationCap;
 
   return (
-    <div className="relative overflow-hidden border-b border-[#E2E8F0] bg-gradient-to-br from-[#0A192F] via-[#0F2547] to-[#1D4ED8]/90 p-5 text-white">
+    <div className="relative h-[210px] overflow-hidden border-b border-[#CBD5E1]/80 bg-[#0A192F] text-white">
+      <Image
+        src={item.imageSrc}
+        alt={item.imageAlt}
+        fill
+        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        className="object-cover transition-transform duration-500 group-hover:scale-105"
+      />
       <div
         aria-hidden="true"
-        className="navy-grid-pattern pointer-events-none absolute inset-0 opacity-70"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A192F]/60 via-transparent to-[#0A192F]/45"
       />
-      <div className="relative flex items-start justify-between gap-3">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-blue-100">
-          <Sparkles className="h-3 w-3" aria-hidden="true" />
-          Illustrative Concept
-        </span>
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15 text-blue-100 backdrop-blur-sm">
-          <Icon className="h-4.5 w-4.5" aria-hidden="true" />
-        </span>
-      </div>
-
-      {/* Reserved Screenshot / Campaign Preview Frame */}
-      <div className="relative mt-4 rounded-xl border border-dashed border-white/25 bg-white/[0.06] p-3.5 backdrop-blur-sm">
-        <div className="flex items-center justify-between text-[10px] font-medium text-blue-100/90">
-          <span className="inline-flex items-center gap-1.5">
-            <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
-            {item.screenshotPlaceholderLabel}
+      <div className="relative z-10 flex h-full flex-col justify-between p-4">
+        <div className="flex items-start justify-between gap-3">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#0A192F]/70 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
+            <Sparkles className="h-3 w-3 text-blue-300" aria-hidden="true" />
+            Illustrative Concept
           </span>
-          <span className="rounded bg-white/15 px-1.5 py-0.5 text-[9px] uppercase tracking-wider">
-            Editable
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-[#0A192F]/70 text-white backdrop-blur-md">
+            <Icon className="h-4.5 w-4.5" aria-hidden="true" />
           </span>
-        </div>
-
-        {/* Clean visual schematic bars (no fake metrics) */}
-        <div className="mt-3 grid grid-cols-3 gap-2">
-          <div className="rounded-lg bg-white/10 px-2.5 py-2">
-            <div className="h-1.5 w-10 rounded-full bg-blue-300/60" />
-            <div className="mt-1.5 h-2 w-full rounded bg-white/25" />
-          </div>
-          <div className="rounded-lg bg-white/10 px-2.5 py-2">
-            <div className="h-1.5 w-10 rounded-full bg-blue-300/60" />
-            <div className="mt-1.5 h-2 w-4/5 rounded bg-white/25" />
-          </div>
-          <div className="rounded-lg bg-white/10 px-2.5 py-2">
-            <div className="h-1.5 w-10 rounded-full bg-blue-300/60" />
-            <div className="mt-1.5 h-2 w-11/12 rounded bg-white/25" />
-          </div>
         </div>
       </div>
     </div>
