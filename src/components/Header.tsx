@@ -1,14 +1,27 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Menu, Phone, X } from "lucide-react";
-import { NAV_ITEMS } from "@/lib/content";
+import { ArrowRight, ChevronDown, Menu, Phone, X } from "lucide-react";
+import { NAV_ITEMS, SERVICES } from "@/lib/content";
 import { siteConfig } from "@/lib/site-config";
 import { trackConversionEvent } from "@/lib/analytics";
 import { Logo } from "./Logo";
+import { ServiceIcon } from "./ServiceIcon";
 import { useLeadModal } from "./LeadModalProvider";
+
+const SERVICE_BADGE_STYLES: Record<string, string> = {
+  "meta-ads": "bg-[#EFF6FF] text-[#0866FF] border-[#0866FF]/20",
+  "google-ads": "bg-[#F0F9FF] text-[#2563EB] border-[#2563EB]/20",
+  seo: "bg-[#ECFDF5] text-[#059669] border-[#059669]/20",
+  "google-business-profile": "bg-[#FEF2F2] text-[#EA4335] border-[#EA4335]/20",
+  "social-media-marketing": "bg-[#FDF2F8] text-[#C13584] border-[#C13584]/20",
+  "website-creation": "bg-[#F1F5F9] text-[#0A192F] border-[#0A192F]/20",
+  "landing-page-creation": "bg-[#EEF2FF] text-[#4F46E5] border-[#4F46E5]/20",
+  "video-editing": "bg-[#FEF2F2] text-[#DC2626] border-[#DC2626]/20",
+  "image-graphic-creation": "bg-[#FAF5FF] text-[#9333EA] border-[#9333EA]/20",
+};
 
 interface HeaderProps {
   isSubpage?: boolean;
@@ -21,6 +34,9 @@ export function Header({ isSubpage = false, defaultService }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState("home");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
 
   const getInitialRouteActive = () => {
     if (pathname.startsWith("/services")) return "services";
@@ -76,6 +92,32 @@ export function Header({ isSubpage = false, defaultService }: HeaderProps) {
   }, [isSubpage]);
 
   useEffect(() => {
+    if (!servicesOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target as Node)
+      ) {
+        setServicesOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setServicesOpen(false);
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [servicesOpen]);
+
+  useEffect(() => {
+    setServicesOpen(false);
+    setMobileOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
     if (!mobileOpen) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -121,6 +163,112 @@ export function Header({ isSubpage = false, defaultService }: HeaderProps) {
         <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1">
           {NAV_ITEMS.map((item) => {
             const isActive = currentActiveId === item.id;
+            if (item.id === "services") {
+              return (
+                <div key={item.id} ref={dropdownRef} className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setServicesOpen((prev) => !prev)}
+                    aria-expanded={servicesOpen}
+                    aria-haspopup="menu"
+                    aria-controls="desktop-services-dropdown"
+                    className={`inline-flex cursor-pointer items-center gap-1 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+                      isActive || servicesOpen
+                        ? "bg-[#EFF6FF] text-[#2563EB]"
+                        : "text-[#0A192F]/80 hover:bg-slate-50 hover:text-[#2563EB]"
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    <ChevronDown
+                      aria-hidden="true"
+                      className={`h-4 w-4 transition-transform duration-200 ${
+                        servicesOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+
+                  {servicesOpen ? (
+                    <div className="absolute left-1/2 top-full z-50 w-[560px] -translate-x-1/2 pt-2.5">
+                    <div
+                      id="desktop-services-dropdown"
+                      role="menu"
+                      aria-label="All digital marketing services"
+                      className="animate-modal-enter overflow-hidden rounded-2xl border border-[#CBD5E1] bg-white shadow-[0_24px_60px_-16px_rgba(10,25,47,0.24)] ring-1 ring-slate-900/5"
+                    >
+                      <div className="grid grid-cols-2 gap-1 p-3">
+                        {SERVICES.map((service) => {
+                          const badgeStyle =
+                            SERVICE_BADGE_STYLES[service.id] ||
+                            "bg-[#EFF6FF] text-[#2563EB] border-[#2563EB]/20";
+                          const isCurrentService =
+                            pathname === `/services/${service.id}`;
+                          return (
+                            <Link
+                              key={service.id}
+                              role="menuitem"
+                              href={`/services/${service.id}`}
+                              onClick={() => setServicesOpen(false)}
+                              className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors ${
+                                isCurrentService
+                                  ? "bg-[#EFF6FF]"
+                                  : "hover:bg-[#F8FAFC]"
+                              }`}
+                            >
+                              <span
+                                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-transform duration-200 group-hover:scale-105 ${badgeStyle}`}
+                              >
+                                <ServiceIcon
+                                  name={service.icon}
+                                  className="h-4 w-4"
+                                />
+                              </span>
+                              <span className="min-w-0 flex-1">
+                                <span className="block truncate font-heading text-[13px] font-bold text-[#0A192F] group-hover:text-[#2563EB]">
+                                  {service.shortTitle}
+                                </span>
+                                <span className="block truncate text-[11px] font-medium text-slate-500">
+                                  {service.accentNote}
+                                </span>
+                              </span>
+                            </Link>
+                          );
+                        })}
+                      </div>
+
+                      {/* Dropdown Footer Bar */}
+                      <div className="flex items-center justify-between border-t border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3">
+                        <Link
+                          role="menuitem"
+                          href="/#services"
+                          onClick={() => setServicesOpen(false)}
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A192F] transition-colors hover:text-[#2563EB]"
+                        >
+                          <span>View All 9 Services</span>
+                          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setServicesOpen(false);
+                            openLeadModal({
+                              service: defaultService || "Complete Digital Marketing",
+                              heading: "Get Free Strategy Consultation",
+                              subheading:
+                                "Not sure which service fits best? Tell us about your business and we'll guide you.",
+                              source: "header_dropdown_cta",
+                            });
+                          }}
+                          className="cursor-pointer rounded-lg bg-[#2563EB] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
+                        >
+                          Get Free Audit
+                        </button>
+                      </div>
+                    </div>
+                    </div>
+                  ) : null}
+                </div>
+              );
+            }
             return (
               <Link
                 key={item.id}
@@ -255,6 +403,81 @@ export function Header({ isSubpage = false, defaultService }: HeaderProps) {
           <ul className="space-y-1">
             {NAV_ITEMS.map((item) => {
               const isActive = currentActiveId === item.id;
+              if (item.id === "services") {
+                return (
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      onClick={() => setMobileServicesOpen((prev) => !prev)}
+                      aria-expanded={mobileServicesOpen}
+                      aria-controls="mobile-services-submenu"
+                      className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-4 py-3 text-[15px] font-medium transition-colors ${
+                        isActive || mobileServicesOpen
+                          ? "bg-[#EFF6FF] text-[#2563EB]"
+                          : "text-[#0A192F] hover:bg-slate-50"
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      <ChevronDown
+                        aria-hidden="true"
+                        className={`h-4 w-4 transition-transform duration-200 ${
+                          mobileServicesOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+
+                    {mobileServicesOpen ? (
+                      <ul
+                        id="mobile-services-submenu"
+                        className="mt-1 space-y-0.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-2"
+                      >
+                        {SERVICES.map((service) => {
+                          const badgeStyle =
+                            SERVICE_BADGE_STYLES[service.id] ||
+                            "bg-[#EFF6FF] text-[#2563EB] border-[#2563EB]/20";
+                          return (
+                            <li key={service.id}>
+                              <Link
+                                href={`/services/${service.id}`}
+                                onClick={() => {
+                                  setMobileServicesOpen(false);
+                                  setMobileOpen(false);
+                                }}
+                                className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13.5px] font-medium text-[#0A192F] transition-colors hover:bg-white hover:text-[#2563EB]"
+                              >
+                                <span
+                                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md border ${badgeStyle}`}
+                                >
+                                  <ServiceIcon
+                                    name={service.icon}
+                                    className="h-3.5 w-3.5"
+                                  />
+                                </span>
+                                <span className="truncate">
+                                  {service.shortTitle}
+                                </span>
+                              </Link>
+                            </li>
+                          );
+                        })}
+                        <li className="border-t border-[#E2E8F0] pt-1">
+                          <Link
+                            href="/#services"
+                            onClick={() => {
+                              setMobileServicesOpen(false);
+                              setMobileOpen(false);
+                            }}
+                            className="flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-bold text-[#2563EB] hover:bg-white"
+                          >
+                            <span>View All 9 Services</span>
+                            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </Link>
+                        </li>
+                      </ul>
+                    ) : null}
+                  </li>
+                );
+              }
               return (
                 <li key={item.id}>
                   <Link
