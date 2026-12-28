@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { ArrowRight, Info, Pause, Play, Star } from "lucide-react";
 import { REVIEWS_SUMMARY, TESTIMONIALS, type TestimonialItem } from "@/lib/content";
 import { trackConversionEvent } from "@/lib/analytics";
@@ -8,11 +9,7 @@ import { useLeadModal } from "./LeadModalProvider";
 
 function GoogleGMark({ className = "h-5 w-5" }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      className={className}
-    >
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
       <path
         fill="#4285F4"
         d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"
@@ -43,31 +40,32 @@ function ReviewCard({
   return (
     <article
       aria-hidden={isDuplicate || undefined}
-      className="flex w-[285px] shrink-0 flex-col rounded-2xl border border-[#CBD5E1]/90 bg-[#F8FAFC] p-5 shadow-card transition-all duration-300 hover:border-[#2563EB]/45 hover:bg-white hover:shadow-card-hover sm:w-[304px]"
+      className="flex w-[280px] shrink-0 flex-col rounded-2xl border border-[#CBD5E1]/90 bg-[#F8FAFC] p-5 shadow-card transition-all duration-300 hover:border-[#2563EB]/45 hover:bg-white hover:shadow-card-hover sm:w-[296px]"
     >
-      {/* Top Row: Avatar + Name/Timestamp + Google Mark */}
-      <div className="flex items-start justify-between gap-3">
+      {/* Top Row: Portrait Avatar + Name/Timestamp + Google Mark */}
+      <div className="flex items-start justify-between gap-2.5">
         <div className="flex min-w-0 items-center gap-3">
-          <span
-            aria-hidden="true"
-            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white text-sm font-extrabold shadow-sm ring-1 ring-[#CBD5E1]/70 ${item.avatarBg} ${item.avatarText}`}
-          >
-            {item.initials}
-          </span>
+          <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border-2 border-white bg-slate-200 shadow-sm ring-1 ring-[#CBD5E1]/80">
+            <Image
+              src={item.avatarSrc}
+              alt={`${item.name} profile portrait`}
+              fill
+              sizes="48px"
+              className="object-cover object-top"
+            />
+          </div>
           <div className="min-w-0">
             <h3 className="truncate font-heading text-[15px] font-bold leading-tight text-[#2563EB]">
               {item.name}
             </h3>
-            <p className="mt-1 text-[11px] font-medium text-slate-500">
-              {item.timeLabel}
-            </p>
+            <p className="mt-1 text-xs text-slate-500">{item.timeLabel}</p>
           </div>
         </div>
         <GoogleGMark className="mt-0.5 h-4.5 w-4.5 shrink-0" />
       </div>
 
-      {/* Rating Stars + Placeholder Badge */}
-      <div className="mt-3.5 flex items-center justify-between gap-2">
+      {/* Rating Stars */}
+      <div className="mt-3 flex items-center justify-between gap-2">
         <div
           className="flex items-center gap-0.5"
           aria-label={`${item.rating} out of 5 stars visual rating`}
@@ -75,29 +73,19 @@ function ReviewCard({
           {Array.from({ length: item.rating }).map((_, idx) => (
             <Star
               key={idx}
-              className="h-4.5 w-4.5 fill-[#F97316] text-[#F97316]"
+              className="h-[18px] w-[18px] fill-[#F97316] text-[#F97316]"
               aria-hidden="true"
             />
           ))}
         </div>
-        {item.isPlaceholder ? (
-          <span className="rounded-full border border-[#CBD5E1]/80 bg-white px-2 py-0.5 text-[9.5px] font-semibold uppercase tracking-wider text-slate-500">
-            Placeholder
-          </span>
-        ) : null}
       </div>
 
-      {/* Scrollable Review Quote */}
-      <div className="review-scroll mt-3 max-h-[112px] overflow-y-auto pr-2">
-        <p className="text-[13.5px] leading-relaxed text-[#334155]">
+      {/* Scrollable Review Quote with Slim Scrollbar */}
+      <div className="review-scroll mt-3 h-[108px] overflow-y-auto pr-2.5">
+        <p className="text-[14px] leading-[1.58] text-[#1E293B]">
           {item.quote}
         </p>
       </div>
-
-      {/* Subtle Role / Category Footer */}
-      <p className="mt-3 border-t border-[#CBD5E1]/60 pt-2.5 text-[11px] font-medium text-slate-500">
-        {item.designation} &bull; {item.company}
-      </p>
     </article>
   );
 }
@@ -120,24 +108,19 @@ export function TestimonialsSection() {
           <h2 className="mt-2.5 font-heading text-3xl font-extrabold leading-[1.15] tracking-tight text-[#0A192F] sm:text-4xl lg:text-[42px]">
             Trusted Digital Marketing Partner for Growing Brands Across India
           </h2>
-          <p className="mx-auto mt-3.5 max-w-2xl text-sm leading-relaxed text-[#475569] sm:text-base">
-            10 structured review cards ready for your verified client feedback
-            and Google reviews.
-          </p>
         </div>
 
-        {/* Editable Disclosure Note */}
-        <div className="mx-auto mt-6 flex max-w-3xl items-start gap-2.5 rounded-xl border border-dashed border-[#2563EB]/40 bg-[#EFF6FF]/70 px-4 py-2.5 text-xs leading-relaxed text-[#0A192F] shadow-[0_2px_8px_-4px_rgba(37,99,235,0.16)]">
+        {/* Editable Sample Disclosure */}
+        <div className="mx-auto mt-5 flex max-w-2xl items-start gap-2 rounded-xl border border-dashed border-[#2563EB]/35 bg-[#EFF6FF]/65 px-3.5 py-2 text-[11.5px] leading-relaxed text-[#0A192F]">
           <Info
-            className="mt-0.5 h-4 w-4 shrink-0 text-[#2563EB]"
+            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2563EB]"
             aria-hidden="true"
           />
           <span>
-            <strong className="font-semibold">Placeholder Reviews:</strong> The
-            10 cards and summary badge below are editable templates — not
-            fabricated reviews from real individuals. Paste verified Google
-            reviews and your real rating inside{" "}
-            <code className="rounded border border-[#CBD5E1] bg-white px-1.5 py-0.5 font-mono text-[11px] text-[#0A192F]">
+            <strong className="font-semibold">Sample preview:</strong> Names,
+            generated portraits, and copy below are editable mockups until
+            verified client Google reviews are pasted into{" "}
+            <code className="rounded border border-[#CBD5E1] bg-white px-1 py-0.5 font-mono text-[10.5px]">
               src/lib/content.ts
             </code>
             .
@@ -145,7 +128,7 @@ export function TestimonialsSection() {
         </div>
 
         {/* Main Review Showcase Row: Left Summary Badge + Right RTL Slider */}
-        <div className="mt-10 grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-6">
+        <div className="mt-9 grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-6">
           {/* Left Google-Style Rating Summary Card */}
           <div className="flex flex-col items-center justify-center rounded-2xl border border-[#CBD5E1]/90 bg-[#F8FAFC] px-6 py-7 text-center shadow-card lg:col-span-3">
             <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#CBD5E1]/80 bg-white shadow-sm">
