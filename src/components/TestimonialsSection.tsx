@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
-import { ArrowRight, Pause, Play, Star } from "lucide-react";
-import { REVIEWS_SUMMARY, TESTIMONIALS, type TestimonialItem } from "@/lib/content";
+import { ArrowRight, Star } from "lucide-react";
+import { TESTIMONIALS, type TestimonialItem } from "@/lib/content";
 import { trackConversionEvent } from "@/lib/analytics";
 import { useLeadModal } from "./LeadModalProvider";
 
@@ -40,7 +40,7 @@ function ReviewCard({
   return (
     <article
       aria-hidden={isDuplicate || undefined}
-      className="flex w-[280px] shrink-0 flex-col rounded-2xl border border-[#CBD5E1]/90 bg-[#F8FAFC] p-5 shadow-card transition-all duration-300 hover:border-[#2563EB]/45 hover:bg-white hover:shadow-card-hover sm:w-[296px]"
+      className="flex w-[280px] shrink-0 flex-col rounded-2xl border border-[#CBD5E1]/90 bg-[#F8FAFC] p-5 shadow-card transition-all duration-300 hover:border-[#2563EB]/45 hover:bg-white hover:shadow-card-hover sm:w-[300px]"
     >
       {/* Top Row: Portrait Avatar + Name/Timestamp + Google Mark */}
       <div className="flex items-start justify-between gap-2.5">
@@ -65,19 +65,14 @@ function ReviewCard({
       </div>
 
       {/* Rating Stars */}
-      <div className="mt-3 flex items-center justify-between gap-2">
-        <div
-          className="flex items-center gap-0.5"
-          aria-label={`${item.rating} out of 5 stars visual rating`}
-        >
-          {Array.from({ length: item.rating }).map((_, idx) => (
-            <Star
-              key={idx}
-              className="h-[18px] w-[18px] fill-[#F97316] text-[#F97316]"
-              aria-hidden="true"
-            />
-          ))}
-        </div>
+      <div className="mt-3 flex items-center gap-0.5" aria-label={`${item.rating} out of 5 stars visual rating`}>
+        {Array.from({ length: item.rating }).map((_, idx) => (
+          <Star
+            key={idx}
+            className="h-[18px] w-[18px] fill-[#F97316] text-[#F97316]"
+            aria-hidden="true"
+          />
+        ))}
       </div>
 
       {/* Scrollable Review Quote with Slim Scrollbar */}
@@ -92,7 +87,6 @@ function ReviewCard({
 
 export function TestimonialsSection() {
   const { openLeadModal } = useLeadModal();
-  const [paused, setPaused] = useState(false);
 
   return (
     <section
@@ -110,88 +104,28 @@ export function TestimonialsSection() {
           </h2>
         </div>
 
-        {/* Main Review Showcase Row: Left Summary Badge + Right RTL Slider */}
-        <div className="mt-10 grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-6">
-          {/* Left Google-Style Rating Summary Card */}
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-[#CBD5E1]/90 bg-[#F8FAFC] px-6 py-7 text-center shadow-card lg:col-span-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#CBD5E1]/80 bg-white shadow-sm">
-              <GoogleGMark className="h-7 w-7" />
-            </div>
-
-            <div
-              className="mt-4 flex items-center justify-center gap-1"
-              aria-label="5-star visual rating preview"
-            >
-              {Array.from({ length: 5 }).map((_, idx) => (
-                <Star
-                  key={idx}
-                  className="h-5 w-5 fill-[#059669] text-[#059669]"
-                  aria-hidden="true"
-                />
-              ))}
-            </div>
-
-            <p className="mt-3 font-heading text-base font-extrabold text-[#0A192F]">
-              {REVIEWS_SUMMARY.isVerified
-                ? REVIEWS_SUMMARY.verifiedHeadline
-                : REVIEWS_SUMMARY.headline}
-            </p>
-            <p className="mt-1 text-xs text-slate-500">
-              {REVIEWS_SUMMARY.isVerified
-                ? `${TESTIMONIALS.length} verified client reviews`
-                : REVIEWS_SUMMARY.sublabel}
-            </p>
-
-            {/* Pause / Play Slider Toggle */}
-            <button
-              type="button"
-              onClick={() => setPaused((prev) => !prev)}
-              aria-pressed={paused}
-              className="mt-5 inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#CBD5E1] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#0A192F] shadow-sm transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
-            >
-              {paused ? (
-                <>
-                  <Play className="h-3 w-3" aria-hidden="true" />
-                  <span>Resume Slider</span>
-                </>
-              ) : (
-                <>
-                  <Pause className="h-3 w-3" aria-hidden="true" />
-                  <span>Pause Slider</span>
-                </>
-              )}
-            </button>
-          </div>
-
-          {/* Right Continuous Right-to-Left Slider */}
+        {/* Full-Width Continuous Right-to-Left Slider */}
+        <div
+          className="marquee-wrapper relative mt-10 w-full overflow-hidden py-3"
+          aria-label="Auto-scrolling client reviews carousel"
+        >
+          {/* Soft Left/Right Edge Fades */}
           <div
-            className={`marquee-wrapper relative min-w-0 overflow-hidden py-3 lg:col-span-9 ${
-              paused ? "marquee-paused" : ""
-            }`}
-            aria-label="Auto-scrolling client reviews carousel"
-          >
-            {/* Soft Left/Right Edge Fades */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-white to-transparent sm:w-12"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-white to-transparent sm:w-12"
-            />
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-white to-transparent sm:w-14"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-white to-transparent sm:w-14"
+          />
 
-            <div className="animate-marquee-rtl flex gap-4 pr-4 sm:gap-5 sm:pr-5">
-              {TESTIMONIALS.map((item) => (
-                <ReviewCard key={item.id} item={item} />
-              ))}
-              {TESTIMONIALS.map((item) => (
-                <ReviewCard
-                  key={`${item.id}-dup`}
-                  item={item}
-                  isDuplicate
-                />
-              ))}
-            </div>
+          <div className="animate-marquee-rtl flex gap-4 pr-4 sm:gap-5 sm:pr-5">
+            {TESTIMONIALS.map((item) => (
+              <ReviewCard key={item.id} item={item} />
+            ))}
+            {TESTIMONIALS.map((item) => (
+              <ReviewCard key={`${item.id}-dup`} item={item} isDuplicate />
+            ))}
           </div>
         </div>
 
