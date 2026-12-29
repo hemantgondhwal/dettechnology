@@ -364,7 +364,7 @@ export function LeadForm({
       <div className={compact ? "space-y-3" : "grid grid-cols-1 gap-3.5 sm:grid-cols-2"}>
         <div>
           <label htmlFor={fieldId("email")} className={labelClass}>
-            Work email <span className="text-red-500">*</span>
+            Email ID <span className="text-red-500">*</span>
           </label>
           <div className="group relative mt-1.5">
             <Mail className={iconClass} aria-hidden="true" />
@@ -374,7 +374,7 @@ export function LeadForm({
               type="email"
               required
               autoComplete="email"
-              placeholder="you@company.com"
+              placeholder="you@example.com"
               value={form.email}
               onChange={(e) => updateField("email", e.target.value)}
               aria-invalid={Boolean(fieldErrors.email)}
