@@ -9,7 +9,7 @@ const businessEmail =
   process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "support@dettechnology.com";
 const businessAddress =
   process.env.NEXT_PUBLIC_BUSINESS_ADDRESS ||
-  "HNo. 99, Rajendra Park, Sector 105, Near Uphaar Restaurant and Sweets, Khasra No. 11080 5579 28 5581 31, Gurugram, Haryana - 122006";
+  "99, Sector 105, Gurgaon, HR-122006";
 
 const isPlaceholderEmail = businessEmail.includes("[YOUR");
 const isPlaceholderPhone = phoneRaw.includes("X");
@@ -22,7 +22,7 @@ export const siteConfig = {
   brandName: "DET Technology",
   tagline: "Full-Service Digital Marketing & Technology Agency",
   country: "India",
-  year: 2026,
+  year: 2027,
   url: SITE_URL,
   seo: {
     title: "DET Technology | Digital Marketing Agency in India",

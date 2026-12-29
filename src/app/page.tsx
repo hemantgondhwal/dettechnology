@@ -27,9 +27,8 @@ export default function HomePage() {
       : {
           address: {
             "@type": "PostalAddress",
-            streetAddress:
-              "HNo. 99, Rajendra Park, Sector 105, Near Uphaar Restaurant and Sweets, Khasra No. 11080 5579 28 5581 31",
-            addressLocality: "Gurugram",
+            streetAddress: "99, Sector 105",
+            addressLocality: "Gurgaon",
             addressRegion: "Haryana",
             postalCode: "122006",
             addressCountry: "IN",

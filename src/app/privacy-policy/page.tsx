@@ -39,7 +39,7 @@ export default function PrivacyPolicyPage() {
             Privacy Policy
           </h1>
           <p className="mt-2 text-sm text-slate-500">
-            Last updated: December 2026
+            Last updated: January 2027
           </p>
 
           <div className="mt-8 space-y-6 text-sm leading-relaxed text-[#475569] sm:text-[15px]">
