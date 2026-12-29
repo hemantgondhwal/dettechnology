@@ -87,14 +87,14 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                 ))}
               </ul>
 
-              <div className="mt-5 flex items-center justify-between gap-3 pt-1">
+              <div className="mt-5 grid grid-cols-2 gap-3 pt-1">
                 <Link
                   href={`/services/${service.id}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] transition-colors hover:text-[#1D4ED8]"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-[#2563EB]/40 bg-white px-4 py-2.5 text-sm font-semibold text-[#2563EB] shadow-sm transition-all hover:border-[#2563EB] hover:bg-[#EFF6FF] hover:text-[#1D4ED8]"
                 >
                   <span>Learn More</span>
                   <ArrowUpRight
-                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     aria-hidden="true"
                   />
                 </Link>
@@ -106,7 +106,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                       `Enquire About ${service.shortTitle}`,
                     )
                   }
-                  className="cursor-pointer rounded-lg border border-[#CBD5E1]/90 bg-[#F8FAFC] px-3 py-1.5 text-xs font-semibold text-[#0A192F] transition-all hover:border-[#2563EB] hover:bg-[#EFF6FF] hover:text-[#2563EB]"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center justify-center whitespace-nowrap rounded-xl bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_6px_16px_-6px_rgba(37,99,235,0.6)] transition-all hover:bg-[#1D4ED8] hover:-translate-y-0.5 active:translate-y-0"
                 >
                   Get Quote
                 </button>
