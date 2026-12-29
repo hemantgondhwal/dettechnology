@@ -158,13 +158,22 @@ export function LeadForm({
         body: JSON.stringify(payload),
       });
 
-      const data = (await res.json()) as {
+      let data: {
         ok?: boolean;
         id?: string;
         message?: string;
         error?: string;
         fieldErrors?: Record<string, string>;
-      };
+      } = {};
+      try {
+        data = (await res.json()) as typeof data;
+      } catch {
+        setStatus("error");
+        setServerMessage(
+          `We could not submit your enquiry right now (server error ${res.status}). Please try again or reach us directly via Call or WhatsApp.`,
+        );
+        return;
+      }
 
       if (!res.ok || !data.ok) {
         if (data.fieldErrors) {
