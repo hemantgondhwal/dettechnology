@@ -175,6 +175,15 @@ export async function POST(req: NextRequest) {
     .toString("hex")
     .toUpperCase()}`;
 
+  const leadToEmail =
+    process.env.LEAD_TO_EMAIL?.trim() || "dettechnologyofficial@gmail.com";
+  const leadEmailSubject =
+    process.env.LEAD_EMAIL_SUBJECT?.trim() || "New Enquiry from Website";
+  const resendApiKey = process.env.RESEND_API_KEY?.trim();
+  const resendFromEmail =
+    process.env.RESEND_FROM_EMAIL?.trim() ||
+    "DET Technology <onboarding@resend.dev>";
+
   const leadRecord = {
     id: leadId,
     submittedAt: new Date().toISOString(),
@@ -196,6 +205,51 @@ export async function POST(req: NextRequest) {
   const webhookSecret = process.env.LEAD_WEBHOOK_SECRET?.trim();
   const requireWebhook = process.env.REQUIRE_LEAD_WEBHOOK === "true";
 
+  const emailBodyText = [
+    "New enquiry received from the DET Technology website:",
+    "",
+    `Reference ID: ${leadRecord.id}`,
+    `Full Name: ${leadRecord.fullName}`,
+    `Phone / WhatsApp: ${leadRecord.phone}`,
+    `Email ID: ${leadRecord.email}`,
+    `Business Name: ${leadRecord.businessName}`,
+    `Service Required: ${leadRecord.service}`,
+    `Submitted At: ${leadRecord.submittedAt}`,
+  ].join("\n");
+
+  let delivered = false;
+
+  if (resendApiKey) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    try {
+      const resendRes = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${resendApiKey}`,
+        },
+        body: JSON.stringify({
+          from: resendFromEmail,
+          to: [leadToEmail],
+          reply_to: leadRecord.email,
+          subject: leadEmailSubject,
+          text: emailBodyText,
+        }),
+        signal: controller.signal,
+      });
+      if (!resendRes.ok) {
+        const errText = await resendRes.text();
+        throw new Error(`Resend returned HTTP ${resendRes.status}: ${errText}`);
+      }
+      delivered = true;
+    } catch (error) {
+      console.error("[DET Lead API] Resend email delivery failed:", error);
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
   if (webhookUrl) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 8000);
@@ -209,37 +263,33 @@ export async function POST(req: NextRequest) {
       const webhookRes = await fetch(webhookUrl, {
         method: "POST",
         headers,
-        body: JSON.stringify(leadRecord),
+        body: JSON.stringify({
+          ...leadRecord,
+          emailTo: leadToEmail,
+          subject: leadEmailSubject,
+        }),
         signal: controller.signal,
       });
       if (!webhookRes.ok) {
         throw new Error(`Webhook returned HTTP ${webhookRes.status}`);
       }
+      delivered = true;
     } catch (error) {
       console.error("[DET Lead API] Webhook forwarding failed:", error);
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  if (!delivered) {
+    if (resendApiKey || webhookUrl || requireWebhook) {
       return NextResponse.json(
         {
           ok: false,
           error:
             "We could not deliver your enquiry right now. Please try again shortly, or reach us directly via Call or WhatsApp.",
         },
-        { status: 502 },
-      );
-    } finally {
-      clearTimeout(timeout);
-    }
-  } else {
-    if (requireWebhook) {
-      console.error(
-        "[DET Lead API] REQUIRE_LEAD_WEBHOOK=true but LEAD_WEBHOOK_URL is not configured.",
-      );
-      return NextResponse.json(
-        {
-          ok: false,
-          error:
-            "The enquiry service is temporarily unavailable. Please reach out directly via Call or WhatsApp.",
-        },
-        { status: 503 },
+        { status: resendApiKey || webhookUrl ? 502 : 503 },
       );
     }
 
@@ -250,9 +300,11 @@ export async function POST(req: NextRequest) {
         ? configuredPath
         : path.join(process.cwd(), configuredPath);
       await mkdir(path.dirname(storagePath), { recursive: true });
-      await appendFile(storagePath, `${JSON.stringify(leadRecord)}\n`, {
-        encoding: "utf8",
-      });
+      await appendFile(
+        storagePath,
+        `${JSON.stringify({ ...leadRecord, emailTo: leadToEmail, subject: leadEmailSubject })}\n`,
+        { encoding: "utf8" },
+      );
     } catch (error) {
       console.error("[DET Lead API] Failed to persist lead record:", error);
       return NextResponse.json(
