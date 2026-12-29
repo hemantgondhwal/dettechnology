@@ -34,21 +34,28 @@ export function HeroSection() {
       <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
         {/* Left Column: High-Conversion Copy */}
         <div className="min-w-0 lg:col-span-6">
-          <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#2563EB]/20 bg-[#EFF6FF] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.06em] text-[#2563EB] sm:px-3.5 sm:text-xs sm:tracking-[0.12em]">
+          <div className="inline-flex max-w-full items-center gap-2 rounded-2xl border border-[#2563EB]/20 bg-[#EFF6FF] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.06em] text-[#2563EB] sm:rounded-full sm:px-3.5 sm:text-[11px] sm:tracking-[0.08em]">
             <span className="h-2 w-2 shrink-0 rounded-full bg-[#2563EB]" aria-hidden="true" />
-            <span className="leading-tight">Data-Driven Digital Growth Agency</span>
+            <span className="leading-snug">
+              4 Years of Digital Excellence | Your Growth, Our Strategy
+            </span>
           </div>
 
-          <h1 className="mt-5 font-heading text-[32px] font-extrabold leading-[1.12] tracking-tight text-[#0A192F] sm:text-[42px] lg:text-[48px] xl:text-[52px]">
-            <span className="text-[#2563EB]">Scale Your Brand Faster</span>{" "}
-            With Performance Marketing &amp; Smart Technology
+          <h1 className="mt-5 font-heading text-[30px] font-extrabold leading-[1.12] tracking-tight text-[#0A192F] sm:text-[40px] lg:text-[44px] xl:text-[48px]">
+            <span className="text-[#2563EB]">
+              Accelerate Your Business Growth
+            </span>{" "}
+            with Performance Marketing &amp; Smart Digital Solutions
           </h1>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#475569] sm:text-[17px]">
-            From high-performing Meta and Google Ads to SEO, conversion-focused
-            websites, and creative production — DET Technology delivers complete
-            digital growth solutions that turn your online presence into
-            measurable business opportunities.
+          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#475569] sm:mt-5 sm:text-[16.5px]">
+            With 4 years of excellence in digital marketing, DET Technology
+            helps businesses grow smarter, reach the right audience, and
+            generate more customers. From high-performing Google &amp; Meta Ads
+            to SEO, conversion-focused websites, Google Business Profile
+            optimization, and creative branding — we combine powerful
+            strategies, smart technology, and data-driven marketing to turn your
+            digital presence into measurable business growth.
           </p>
 
           {/* Primary & Secondary CTAs */}
