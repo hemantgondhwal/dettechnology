@@ -22,6 +22,19 @@ export default function HomePage() {
     ...(siteConfig.contact.isPlaceholderPhone
       ? {}
       : { telephone: siteConfig.contact.phoneDisplay }),
+    ...(siteConfig.contact.isPlaceholderAddress
+      ? {}
+      : {
+          address: {
+            "@type": "PostalAddress",
+            streetAddress:
+              "HNo. 99, Rajendra Park, Sector 105, Near Uphaar Restaurant and Sweets, Khasra No. 11080 5579 28 5581 31",
+            addressLocality: "Gurugram",
+            addressRegion: "Haryana",
+            postalCode: "122006",
+            addressCountry: "IN",
+          },
+        }),
     ...(verifiedSameAs.length > 0 ? { sameAs: verifiedSameAs } : {}),
   };
 

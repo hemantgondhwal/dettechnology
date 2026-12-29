@@ -8,7 +8,8 @@ const whatsappRaw = process.env.NEXT_PUBLIC_WHATSAPP_RAW || "918586053883";
 const businessEmail =
   process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "support@dettechnology.com";
 const businessAddress =
-  process.env.NEXT_PUBLIC_BUSINESS_ADDRESS || "[YOUR BUSINESS ADDRESS]";
+  process.env.NEXT_PUBLIC_BUSINESS_ADDRESS ||
+  "HNo. 99, Rajendra Park, Sector 105, Near Uphaar Restaurant and Sweets, Khasra No. 11080 5579 28 5581 31, Gurugram, Haryana - 122006";
 
 const isPlaceholderEmail = businessEmail.includes("[YOUR");
 const isPlaceholderPhone = phoneRaw.includes("X");
