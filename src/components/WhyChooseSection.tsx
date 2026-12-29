@@ -32,10 +32,10 @@ export function WhyChooseSection() {
   return (
     <section
       id="why-choose-us"
-      className="border-b border-[#CBD5E1]/80 bg-white py-16 sm:py-20 lg:py-24"
+      className="border-b border-[#CBD5E1]/80 bg-white py-9 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-10">
+        <div className="grid grid-cols-1 gap-5 sm:gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-10">
           {/* Left Column: Dark Navy Feature Card */}
           <div className="min-w-0 lg:col-span-5">
             <div className="navy-grid-pattern relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#1E3A5F] bg-[#0A192F] p-7 text-white shadow-[0_24px_56px_-18px_rgba(10,25,47,0.5)] ring-1 ring-[#2563EB]/20 sm:p-9">

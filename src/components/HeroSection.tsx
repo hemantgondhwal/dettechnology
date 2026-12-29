@@ -19,7 +19,7 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-white pt-10 pb-14 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24"
+      className="relative overflow-hidden bg-white pt-6 pb-8 sm:pt-14 sm:pb-18 lg:pt-16 lg:pb-24"
     >
       {/* Subtle architectural background */}
       <div

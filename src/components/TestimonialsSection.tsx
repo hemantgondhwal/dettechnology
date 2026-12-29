@@ -40,7 +40,7 @@ function ReviewCard({
   return (
     <article
       aria-hidden={isDuplicate || undefined}
-      className="flex w-[280px] shrink-0 flex-col rounded-2xl border border-[#CBD5E1]/90 bg-[#F8FAFC] p-5 shadow-card transition-all duration-300 hover:border-[#2563EB]/45 hover:bg-white hover:shadow-card-hover sm:w-[300px]"
+      className="flex w-[268px] shrink-0 flex-col rounded-2xl border border-[#CBD5E1]/90 bg-[#F8FAFC] p-4 shadow-card transition-all duration-300 hover:border-[#2563EB]/45 hover:bg-white hover:shadow-card-hover sm:w-[300px] sm:p-5"
     >
       {/* Top Row: Portrait Avatar + Name/Timestamp + Google Mark */}
       <div className="flex items-start justify-between gap-2.5">
@@ -91,7 +91,7 @@ export function TestimonialsSection() {
   return (
     <section
       id="testimonials"
-      className="border-t border-[#CBD5E1]/80 bg-white py-16 sm:py-20 lg:py-24"
+      className="border-t border-[#CBD5E1]/80 bg-white py-9 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Centered Bold Heading */}
@@ -106,17 +106,17 @@ export function TestimonialsSection() {
 
         {/* Full-Width Continuous Right-to-Left Slider */}
         <div
-          className="marquee-wrapper relative mt-10 w-full overflow-hidden py-3"
+          className="marquee-wrapper relative mt-6 w-full overflow-hidden py-2 sm:mt-10 sm:py-3"
           aria-label="Auto-scrolling client reviews carousel"
         >
           {/* Soft Left/Right Edge Fades */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-white to-transparent sm:w-14"
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-4 bg-gradient-to-r from-white to-transparent sm:w-14"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-white to-transparent sm:w-14"
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-4 bg-gradient-to-l from-white to-transparent sm:w-14"
           />
 
           <div className="animate-marquee-rtl flex gap-4 pr-4 sm:gap-5 sm:pr-5">
@@ -130,7 +130,7 @@ export function TestimonialsSection() {
         </div>
 
         {/* Centered Bottom CTA Button (Opens Consultation Popup) */}
-        <div className="mt-10 flex justify-center">
+        <div className="mt-6 flex justify-center sm:mt-10">
           <button
             type="button"
             onClick={() => {

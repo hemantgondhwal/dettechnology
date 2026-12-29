@@ -133,7 +133,7 @@ export default function OurProcessPage() {
       />
 
       {/* Hero Section */}
-      <section className="navy-grid-pattern relative overflow-hidden border-b border-[#1E3A5F] bg-[#0A192F] py-14 text-white sm:py-20">
+      <section className="navy-grid-pattern relative overflow-hidden border-b border-[#1E3A5F] bg-[#0A192F] py-9 text-white sm:py-16 lg:py-20">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#2563EB]/30 blur-3xl"
@@ -173,7 +173,7 @@ export default function OurProcessPage() {
       </section>
 
       {/* Detailed 4 Steps */}
-      <section className="border-b border-[#CBD5E1]/80 bg-[#F8FAFC] py-16 sm:py-20">
+      <section className="border-b border-[#CBD5E1]/80 bg-[#F8FAFC] py-9 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-5xl space-y-6 px-4 sm:px-6 lg:px-8">
           {DETAILED_STEPS.map((step) => (
             <article
@@ -222,7 +222,7 @@ export default function OurProcessPage() {
       </section>
 
       {/* Communication Cadence */}
-      <section className="border-b border-[#CBD5E1]/80 bg-white py-16 sm:py-20">
+      <section className="border-b border-[#CBD5E1]/80 bg-white py-9 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#2563EB]">

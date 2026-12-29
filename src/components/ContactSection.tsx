@@ -12,9 +12,9 @@ interface ContactSectionProps {
 
 export function ContactSection({ selectedService }: ContactSectionProps) {
   return (
-    <section id="contact" className="bg-white py-12 sm:py-20 lg:py-24">
+    <section id="contact" className="bg-white py-0 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-0 sm:px-6 lg:px-8">
-        <div className="navy-grid-pattern relative overflow-hidden rounded-none bg-[#0A192F] px-4 py-10 shadow-[0_32px_70px_-24px_rgba(10,25,47,0.45)] sm:rounded-3xl sm:p-8 lg:p-12">
+        <div className="navy-grid-pattern relative overflow-hidden rounded-none bg-[#0A192F] px-4 py-9 shadow-[0_32px_70px_-24px_rgba(10,25,47,0.45)] sm:rounded-3xl sm:p-8 lg:p-12">
           {/* Subtle Ambient Glow */}
           <div
             aria-hidden="true"
@@ -25,7 +25,7 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
             className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-[#1D4ED8]/20 blur-3xl"
           />
 
-          <div className="relative mb-10 max-w-2xl">
+          <div className="relative mb-6 max-w-2xl sm:mb-10">
             <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-blue-200">
               Start Your Growth Journey
             </p>
@@ -157,7 +157,7 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
                       <dt className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                         Location
                       </dt>
-                      <dd className="mt-0.5 text-sm font-semibold text-white">
+                      <dd className="mt-0.5 break-words text-sm font-semibold leading-relaxed text-white">
                         {siteConfig.contact.addressDisplay}
                       </dd>
                     </div>

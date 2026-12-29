@@ -175,7 +175,7 @@ export default function PortfolioPage() {
       />
 
       {/* Hero Section */}
-      <section className="navy-grid-pattern relative overflow-hidden border-b border-[#1E3A5F] bg-[#0A192F] py-14 text-white sm:py-20">
+      <section className="navy-grid-pattern relative overflow-hidden border-b border-[#1E3A5F] bg-[#0A192F] py-9 text-white sm:py-16 lg:py-20">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#2563EB]/30 blur-3xl"
@@ -215,7 +215,7 @@ export default function PortfolioPage() {
       </section>
 
       {/* Transparency Note + Expanded Blueprints */}
-      <section className="border-b border-[#CBD5E1]/80 bg-[#F8FAFC] py-16 sm:py-20">
+      <section className="border-b border-[#CBD5E1]/80 bg-[#F8FAFC] py-9 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="rounded-xl border border-[#2563EB]/25 bg-[#EFF6FF] px-5 py-3.5 text-xs leading-relaxed text-[#0A192F] shadow-sm sm:text-sm">
             <strong className="font-semibold text-[#2563EB]">

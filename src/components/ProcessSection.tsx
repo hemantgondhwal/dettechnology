@@ -5,7 +5,7 @@ export function ProcessSection() {
   return (
     <section
       id="process"
-      className="bg-white py-16 sm:py-20 lg:py-24"
+      className="bg-white py-9 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Heading */}
@@ -23,7 +23,7 @@ export function ProcessSection() {
         </div>
 
         {/* Desktop Horizontal / Mobile Vertical Timeline */}
-        <div className="relative mt-12">
+        <div className="relative mt-7 sm:mt-12">
           {/* Desktop horizontal connecting line */}
           <div
             aria-hidden="true"

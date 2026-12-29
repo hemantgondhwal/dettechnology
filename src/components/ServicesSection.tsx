@@ -36,7 +36,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
   return (
     <section
       id="services"
-      className="border-b border-[#CBD5E1]/80 bg-[#F8FAFC] py-16 sm:py-20 lg:py-24"
+      className="border-b border-[#CBD5E1]/80 bg-[#F8FAFC] py-9 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
@@ -54,7 +54,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
         </div>
 
         {/* 9 Service Cards Grid: 3x3 desktop / 2 tablet / 1 mobile */}
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-7 grid grid-cols-1 gap-4 sm:mt-11 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
           {SERVICES.map((service) => (
             <article
               key={service.id}
@@ -117,7 +117,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
         </div>
 
         {/* Bottom Advisory Banner */}
-        <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl border border-[#CBD5E1]/90 bg-white p-6 shadow-card sm:p-8 lg:flex-row lg:items-center">
+        <div className="mt-7 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#CBD5E1]/90 bg-white p-5 shadow-card sm:mt-10 sm:gap-5 sm:p-8 lg:flex-row lg:items-center">
           <div className="flex items-start gap-4">
             <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB] sm:flex">
               <Sparkles className="h-5 w-5" aria-hidden="true" />

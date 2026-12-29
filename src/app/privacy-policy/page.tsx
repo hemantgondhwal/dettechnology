@@ -30,7 +30,7 @@ export default function PrivacyPolicyPage() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6 sm:py-14 lg:px-8">
         <article className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-card sm:p-10">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#2563EB]">
             Legal

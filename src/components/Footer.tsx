@@ -51,7 +51,7 @@ export function Footer() {
 
   return (
     <footer className="bg-[#0A192F] text-slate-300">
-      <div className="mx-auto max-w-7xl px-4 pb-10 pt-14 sm:px-6 sm:pt-16 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 pb-6 pt-9 sm:px-6 sm:pb-10 sm:pt-16 lg:px-8">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {/* Column 1: Brand */}
           <div className="sm:col-span-2 lg:col-span-1">
@@ -210,7 +210,7 @@ export function Footer() {
                   className="mt-0.5 h-4 w-4 shrink-0 text-blue-400"
                   aria-hidden="true"
                 />
-                <span>{siteConfig.contact.addressDisplay}</span>
+                <span className="break-words leading-relaxed">{siteConfig.contact.addressDisplay}</span>
               </li>
             </ul>
           </div>

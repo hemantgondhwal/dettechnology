@@ -56,7 +56,7 @@ export function PortfolioSection() {
   return (
     <section
       id="portfolio"
-      className="border-b border-[#CBD5E1]/80 bg-[#F8FAFC] py-16 sm:py-20 lg:py-24"
+      className="border-b border-[#CBD5E1]/80 bg-[#F8FAFC] py-9 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Heading */}
@@ -108,7 +108,7 @@ export function PortfolioSection() {
         </div>
 
         {/* 3 Case Study Cards */}
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid grid-cols-1 gap-5 sm:mt-8 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
           {CASE_STUDIES.map((study) => (
             <article
               key={study.id}

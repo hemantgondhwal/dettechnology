@@ -61,7 +61,7 @@ function ServicePageInner({ service }: { service: ServicePageData }) {
 
       <main id="main-content">
         {/* 1. HERO SECTION */}
-        <section className="relative overflow-hidden border-b border-[#CBD5E1]/80 bg-white pt-8 pb-14 sm:pt-12 sm:pb-20">
+        <section className="relative overflow-hidden border-b border-[#CBD5E1]/80 bg-white pt-6 pb-9 sm:pt-12 sm:pb-18">
           <div
             aria-hidden="true"
             className="hero-grid-pattern pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_right,black_30%,transparent_75%)]"
@@ -222,7 +222,7 @@ function ServicePageInner({ service }: { service: ServicePageData }) {
         </section>
 
         {/* 2. CHALLENGES WE SOLVE */}
-        <section className="border-b border-[#CBD5E1]/80 bg-[#F8FAFC] py-16 sm:py-20">
+        <section className="border-b border-[#CBD5E1]/80 bg-[#F8FAFC] py-9 sm:py-16 lg:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#2563EB]">
@@ -258,7 +258,7 @@ function ServicePageInner({ service }: { service: ServicePageData }) {
         </section>
 
         {/* 3. SIDE-BY-SIDE COMPARISON */}
-        <section className="border-b border-[#CBD5E1]/80 bg-white py-16 sm:py-20">
+        <section className="border-b border-[#CBD5E1]/80 bg-white py-9 sm:py-16 lg:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#2563EB]">
@@ -350,7 +350,7 @@ function ServicePageInner({ service }: { service: ServicePageData }) {
         </section>
 
         {/* 4. WHAT IS IT & HOW IT WORKS */}
-        <section className="border-b border-[#CBD5E1]/80 bg-[#F8FAFC] py-16 sm:py-20">
+        <section className="border-b border-[#CBD5E1]/80 bg-[#F8FAFC] py-9 sm:py-16 lg:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-6">
@@ -392,7 +392,7 @@ function ServicePageInner({ service }: { service: ServicePageData }) {
         </section>
 
         {/* 5. CAMPAIGN TYPES / FORMATS */}
-        <section className="border-b border-[#CBD5E1]/80 bg-white py-16 sm:py-20">
+        <section className="border-b border-[#CBD5E1]/80 bg-white py-9 sm:py-16 lg:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#2563EB]">
@@ -437,7 +437,7 @@ function ServicePageInner({ service }: { service: ServicePageData }) {
         </section>
 
         {/* 6. KEY BENEFITS + INCLUDED DELIVERABLES */}
-        <section className="border-b border-[#CBD5E1]/80 bg-[#F8FAFC] py-16 sm:py-20">
+        <section className="border-b border-[#CBD5E1]/80 bg-[#F8FAFC] py-9 sm:py-16 lg:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#2563EB]">
@@ -522,7 +522,7 @@ function ServicePageInner({ service }: { service: ServicePageData }) {
         </section>
 
         {/* 7. 4-STEP EXECUTION PROCESS */}
-        <section className="border-b border-[#CBD5E1]/80 bg-white py-16 sm:py-20">
+        <section className="border-b border-[#CBD5E1]/80 bg-white py-9 sm:py-16 lg:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#2563EB]">
@@ -567,7 +567,7 @@ function ServicePageInner({ service }: { service: ServicePageData }) {
         </section>
 
         {/* 8. SERVICE-SPECIFIC FAQs */}
-        <section className="border-b border-[#CBD5E1]/80 bg-[#F8FAFC] py-16 sm:py-20">
+        <section className="border-b border-[#CBD5E1]/80 bg-[#F8FAFC] py-9 sm:py-16 lg:py-20">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <div className="text-center">
               <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#2563EB]">
@@ -633,7 +633,7 @@ function ServicePageInner({ service }: { service: ServicePageData }) {
         </section>
 
         {/* 9. RELATED SERVICES (Internal SEO Linking) */}
-        <section className="border-b border-[#CBD5E1]/80 bg-white py-14 sm:py-16">
+        <section className="border-b border-[#CBD5E1]/80 bg-white py-9 sm:py-14 lg:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
               <div>

@@ -72,7 +72,7 @@ export default function ContactPage() {
       />
 
       {/* Compact Top Hero */}
-      <section className="navy-grid-pattern relative overflow-hidden border-b border-[#1E3A5F] bg-[#0A192F] py-12 text-white sm:py-16">
+      <section className="navy-grid-pattern relative overflow-hidden border-b border-[#1E3A5F] bg-[#0A192F] py-9 text-white sm:py-14 lg:py-16">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#2563EB]/30 blur-3xl"
@@ -141,7 +141,7 @@ export default function ContactPage() {
       <ContactSection />
 
       {/* What Happens Next */}
-      <section className="border-t border-[#CBD5E1]/80 bg-[#F8FAFC] py-14 sm:py-16">
+      <section className="border-t border-[#CBD5E1]/80 bg-[#F8FAFC] py-9 sm:py-14 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#2563EB]">
