@@ -6,7 +6,7 @@ const phoneDisplay = process.env.NEXT_PUBLIC_PHONE_DISPLAY || "+91 85860 53883";
 const phoneRaw = process.env.NEXT_PUBLIC_PHONE_RAW || "+918586053883";
 const whatsappRaw = process.env.NEXT_PUBLIC_WHATSAPP_RAW || "918586053883";
 const businessEmail =
-  process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "support@dettechnology.com";
+  process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "info@dettechnology.com";
 const businessAddress =
   process.env.NEXT_PUBLIC_BUSINESS_ADDRESS ||
   "99, Sector 105, Gurgaon, HR-122006";
