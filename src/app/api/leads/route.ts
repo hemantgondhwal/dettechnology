@@ -282,99 +282,8 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  let activationRequired = false;
-  const disableFormSubmit = process.env.DISABLE_FORMSUBMIT === "true";
-
-  // Try FormSubmit relay automatically on read-only serverless hosts (e.g. Vercel)
-  // when neither Resend nor a custom webhook is configured.
-  if (
-    !delivered &&
-    !resendApiKey &&
-    !webhookUrl &&
-    !requireWebhook &&
-    !disableFormSubmit &&
-    process.env.VERCEL
-  ) {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 10000);
-    try {
-      const requestOrigin =
-        origin || (host ? `https://${host}` : "https://dettechnology-71o7.vercel.app");
-      const requestReferer = req.headers.get("referer") || `${requestOrigin}/`;
-      const fsRes = await fetch(
-        `https://formsubmit.co/ajax/${encodeURIComponent(leadToEmail)}`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-            Origin: requestOrigin,
-            Referer: requestReferer,
-          },
-          body: JSON.stringify({
-            _subject: leadEmailSubject,
-            _template: "table",
-            _captcha: "false",
-            _replyto: leadRecord.email,
-            "Reference ID": leadRecord.id,
-            "Full Name": leadRecord.fullName,
-            "Phone / WhatsApp": leadRecord.phone,
-            "Email ID": leadRecord.email,
-            "Business Name": leadRecord.businessName,
-            "Service Required": leadRecord.service,
-            "Submitted At": leadRecord.submittedAt,
-          }),
-          signal: controller.signal,
-        },
-      );
-      const fsRaw = await fsRes.text();
-      let fsData: { success?: boolean | string; message?: string } = {};
-      try {
-        fsData = JSON.parse(fsRaw) as typeof fsData;
-      } catch {
-        console.error(
-          `[DET Lead API] FormSubmit returned non-JSON (HTTP ${fsRes.status}):`,
-          fsRaw.slice(0, 300),
-        );
-      }
-
-      if (
-        fsRes.ok &&
-        (fsData.success === true || fsData.success === "true")
-      ) {
-        delivered = true;
-      } else if (
-        typeof fsData.message === "string" &&
-        /activat/i.test(fsData.message)
-      ) {
-        activationRequired = true;
-        console.warn("[DET Lead API] FormSubmit activation required:", fsData.message);
-      } else {
-        console.error(
-          `[DET Lead API] FormSubmit rejected submission (HTTP ${fsRes.status}):`,
-          fsRaw.slice(0, 300),
-        );
-      }
-    } catch (error) {
-      console.error("[DET Lead API] FormSubmit delivery failed:", error);
-    } finally {
-      clearTimeout(timeout);
-    }
-  }
-
   if (!delivered) {
-    if (activationRequired) {
-      return NextResponse.json(
-        {
-          ok: false,
-          error:
-            "Email delivery needs a one-time activation. Please open the confirmation email sent to the agency inbox, click 'Activate Form', and try again — or reach us directly via Call or WhatsApp.",
-        },
-        { status: 503 },
-      );
-    }
-
-    if (resendApiKey || webhookUrl || requireWebhook || process.env.VERCEL) {
+    if (resendApiKey || webhookUrl || requireWebhook) {
       return NextResponse.json(
         {
           ok: false,
@@ -382,6 +291,20 @@ export async function POST(req: NextRequest) {
             "We could not deliver your enquiry right now. Please try again shortly, or reach us directly via Call or WhatsApp.",
         },
         { status: resendApiKey || webhookUrl ? 502 : 503 },
+      );
+    }
+
+    if (process.env.VERCEL && !process.env.LEAD_STORAGE_PATH?.trim()) {
+      console.error(
+        "[DET Lead API] No email delivery provider configured on Vercel. Set RESEND_API_KEY or LEAD_WEBHOOK_URL in Vercel Environment Variables.",
+      );
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            "We could not deliver your enquiry right now. Please try again shortly, or reach us directly via Call or WhatsApp.",
+        },
+        { status: 503 },
       );
     }
 
