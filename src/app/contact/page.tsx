@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     siteName: siteConfig.brandName,
     title: "Contact Us | DET Technology",
     description:
-      "Call +91 85860 53883, chat on WhatsApp, email info@dettechnology.com, or request a free digital marketing consultation.",
+      "Call +91 98180 03240, chat on WhatsApp, email info@dettechnology.com, or request a free digital marketing consultation.",
   },
 };
 
